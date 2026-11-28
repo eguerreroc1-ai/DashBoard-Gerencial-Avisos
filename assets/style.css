@@ -1,0 +1,3499 @@
+/* ============================================================
+   DASHBOARD ENERGY — HOJA DE ESTILOS ÚNICA Y CONSOLIDADA
+   Tipografía única: DM Sans
+   Paleta sincronizada con theme.py
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --energy-navy: #10274F;
+  --energy-navy-2: #183B78;
+  --energy-blue: #1F4D9C;
+  --energy-blue-2: #2863C9;
+  --energy-cyan: #3078F2;
+  --energy-green: #3B6D11;
+  --energy-red: #E24B4A;
+  --energy-amber: #BA7517;
+  --energy-text: #1A2540;
+  --energy-muted: #53627A;
+  --energy-grid: #E8EDF4;
+  --energy-border: #D0D8E8;
+  --energy-surface: #FFFFFF;
+  --energy-background: #F4F7FB;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'DM Sans', Arial, sans-serif;
+  background: var(--energy-background);
+  color: var(--energy-text);
+  font-size: 14px;
+}
+
+body, button, input, select, textarea, .dash-dropdown, .Select,
+.Select-control, .Select-option, .Select-value-label, .Select-placeholder {
+  font-family: 'DM Sans', Arial, sans-serif !important;
+}
+
+/* ============================================================
+   Estructura general
+   ============================================================ */
+.app-wrapper { display: flex; min-height: 100vh; }
+.main-content { flex: 1; min-width: 0; padding: 28px 30px; overflow-y: auto; }
+
+/* ============================================================
+   Sidebar
+   ============================================================ */
+.sidebar {
+  width: 238px;
+  min-height: 100vh;
+  height: 100vh;
+  background: var(--energy-navy);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 14px 12px;
+}
+.sidebar-logo {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 2px;
+}
+.sidebar-brand-caption {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .08em;
+  margin-top: -4px;
+}
+.brand-name { font-size: 18px; font-weight: 700; color: #fff; }
+.brand-tag {
+  font-size: 8px;
+  color: #98bcf8;
+  letter-spacing: .18em;
+  margin-top: 3px;
+}
+.section-label {
+  font-size: 9px;
+  color: rgba(255,255,255,.55);
+  letter-spacing: .14em;
+  font-weight: 600;
+  padding: 18px 18px 8px;
+  text-transform: uppercase;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  font-size: 12px;
+  color: rgba(255,255,255,.80);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all .15s ease;
+}
+.nav-link:hover { background: rgba(48,120,242,.08); color: #fff; }
+.nav-link.active { background: rgba(48,120,242,.15); color: #98bcf8; border-left-color: var(--energy-cyan); }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; flex-shrink: 0; }
+
+/* ============================================================
+   Filtros
+   ============================================================ */
+.sidebar-filters { padding: 0 14px 24px; }
+.filter-label {
+  font-size: 9px;
+  color: rgba(255,255,255,.55);
+  letter-spacing: .10em;
+  margin-bottom: 6px;
+  display: block;
+  text-transform: uppercase;
+}
+.filter-hint {
+  color: rgba(255,255,255,.42);
+  font-size: 8px;
+  line-height: 1.45;
+  margin: -5px 2px 10px;
+}
+.normal-badge {
+  margin: 0 2px 14px;
+  padding: 7px 8px;
+  border: 1px solid rgba(152,188,248,.30);
+  border-radius: 6px;
+  color: #98bcf8;
+  background: rgba(48,120,242,.10);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-align: center;
+}
+.reset-filters-btn {
+  width: 100%;
+  margin: 0 2px 10px;
+  padding: 8px;
+  border: 1px solid rgba(152,188,248,.34);
+  border-radius: 7px;
+  background: rgba(48,120,242,.12);
+  color: #e2e8f2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.reset-filters-btn:hover {
+  background: rgba(48,120,242,.25);
+  border-color: rgba(152,188,248,.65);
+  transform: translateY(-1px);
+}
+
+.sidebar-filters .dash-dropdown { width: 100% !important; margin-bottom: 9px; }
+.sidebar-filters .Select-control {
+  min-height: 38px !important;
+  width: 100% !important;
+  background: #fff !important;
+  border: 1px solid #D8DFEA !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+.sidebar-filters .Select-control:hover,
+.sidebar-filters .Select.is-focused .Select-control {
+  border-color: var(--energy-blue) !important;
+  box-shadow: 0 0 0 1px rgba(31,77,156,.12) !important;
+}
+.sidebar-filters .Select-placeholder,
+.sidebar-filters .Select-value-label,
+.sidebar-filters .Select-input > input {
+  color: var(--energy-text) !important;
+  font-size: 11px !important;
+}
+.sidebar-filters .Select-placeholder { color: #53627A !important; }
+.sidebar-filters .Select-value { color: var(--energy-text) !important; max-width: 88% !important; }
+.sidebar-filters .Select-value-icon { color: #5D6B82 !important; border-right: 1px solid rgba(31,77,156,.10) !important; }
+.sidebar-filters .Select-arrow { border-color: #5D6B82 transparent transparent !important; }
+.sidebar-filters .Select-clear { color: #7A879B !important; font-size: 14px !important; }
+.sidebar-filters .Select-menu-outer {
+  z-index: 9999 !important;
+  max-height: 240px !important;
+  background: #fff !important;
+  border: 1px solid #D8DFEA !important;
+  border-radius: 7px !important;
+  color: var(--energy-text) !important;
+  box-shadow: 0 12px 28px rgba(16,39,79,.18) !important;
+  overflow: hidden !important;
+}
+.sidebar-filters .Select-option {
+  min-height: 34px !important;
+  padding: 9px 10px !important;
+  color: var(--energy-text) !important;
+  background: #fff !important;
+  font-size: 11px !important;
+}
+.sidebar-filters .Select-option.is-focused,
+.sidebar-filters .Select-option:hover { color: var(--energy-navy) !important; background: #eff3f8 !important; }
+.sidebar-filters .Select--multi .Select-value {
+  background: #eff3f8 !important;
+  border: 1px solid #D8E6FA !important;
+  border-radius: 4px !important;
+  color: var(--energy-blue) !important;
+  margin: 2px !important;
+}
+.sidebar-filters .Select--multi .Select-value-icon { color: #5D6B82 !important; }
+.sidebar-filters .Select--multi .Select-value-icon:hover { background: rgba(226,75,74,.12) !important; color: var(--energy-red) !important; }
+
+/* ============================================================
+   Autores
+   ============================================================ */
+.authors-panel {
+  margin: 8px 14px 20px;
+  padding: 12px 10px 4px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.authors-title {
+  color: rgba(255,255,255,.45);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  margin-bottom: 9px;
+}
+.author-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 2px;
+  border-radius: 6px;
+  transition: background .15s ease;
+}
+.author-row:hover { background: rgba(152,188,248,.08); }
+.author-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  background: linear-gradient(135deg, var(--energy-blue), var(--energy-cyan));
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,.28);
+}
+.author-name { color: rgba(255,255,255,.84); font-size: 10px; line-height: 1.2; }
+
+/* ============================================================
+   Encabezados
+   ============================================================ */
+.page-header { margin-bottom: 24px; }
+.page-title { font-size: 20px; font-weight: 700; color: var(--energy-navy); }
+.page-subtitle { font-size: 13px; color: var(--energy-muted); margin-top: 4px; }
+
+/* ============================================================
+   KPI
+   ============================================================ */
+.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 24px; }
+.kpi-card {
+  background: #fff;
+  border-radius: 12px;
+  border: .5px solid var(--energy-border);
+  border-top: 3px solid var(--energy-border);
+  padding: 16px 18px;
+  text-align: center;
+}
+.kpi-card.danger { border-top-color: var(--energy-red); }
+.kpi-card.warning { border-top-color: var(--energy-amber); }
+.kpi-card.info { border-top-color: var(--energy-blue); }
+.kpi-card.ok { border-top-color: var(--energy-green); }
+.kpi-label { font-size: 12px; font-weight: 600; color: var(--energy-muted); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 6px; }
+.kpi-value { font-size: 28px; font-weight: 700; color: var(--energy-navy); line-height: 1; }
+.kpi-delta { font-size: 13px; color: var(--energy-muted); margin-top: 6px; }
+.kpi-delta.red { color: var(--energy-red); }
+.kpi-delta.amber { color: var(--energy-amber); }
+.kpi-delta.blue { color: var(--energy-blue); }
+.kpi-delta.green { color: var(--energy-green); }
+
+/* ============================================================
+   Tarjetas y gráficas
+   ============================================================ */
+.chart-card {
+  background: #fff;
+  border-radius: 12px;
+  border: .5px solid var(--energy-border);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  min-width: 0;
+  overflow: visible;
+}
+.chart-title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--energy-navy) !important;
+  line-height: 1.35 !important;
+  margin: 0 0 5px 0 !important;
+}
+.chart-subtitle { font-size: 13px; color: var(--energy-muted); margin-bottom: 12px; }
+.chart-summary {
+  display: block !important;
+  margin: 6px 2px 0 !important;
+  padding: 8px 10px !important;
+  border-top: 1px solid #DCE4EF !important;
+  background: #F7F9FC !important;
+  border-radius: 0 0 7px 7px !important;
+  color: var(--energy-muted) !important;
+  font-size: 10px !important;
+  line-height: 1.45 !important;
+  min-height: 30px !important;
+}
+.chart-summary-label { color: var(--energy-blue) !important; font-weight: 700 !important; }
+.chart-card .dashboard-graph,
+.chart-card .js-plotly-plot,
+.chart-card .plot-container,
+.chart-card .svg-container { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
+.chart-card .dashboard-graph { min-height: 0 !important; margin-bottom: 0 !important; }
+.chart-card .plotly .main-svg,
+.chart-card .plotly .svg-container { overflow: visible !important; }
+.chart-wide { width: 100%; }
+.info-card { min-height: 72px; }
+.charts-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; align-items: stretch; }
+.charts-2col > .chart-card { min-width: 0; display: flex; flex-direction: column; }
+.charts-2col > .chart-card .dashboard-graph { flex: 0 0 auto; }
+.charts-2col > .chart-card .chart-summary { margin-top: auto !important; }
+.charts-6040 { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; margin-bottom: 16px; }
+
+/* ============================================================
+   Home — ficha corporativa compacta y de ancho completo
+   ============================================================ */
+.home-corporate-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 16px;
+}
+.home-corporate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+}
+.home-corporate-grid > div { min-width: 0; }
+
+/* ============================================================
+   Home — se mantiene funcional y visualmente independiente
+   ============================================================ */
+.home-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 720px; }
+.home-card {
+  background: #fff; border-radius: 14px; border: .5px solid var(--energy-border);
+  border-top: 4px solid var(--energy-blue); padding: 22px 24px;
+  text-decoration: none; display: block; transition: box-shadow .15s, transform .15s;
+}
+.home-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(31,77,156,.12); }
+.home-card-icon { font-size: 24px; margin-bottom: 10px; }
+.home-card-title { font-size: 14px; font-weight: 700; color: var(--energy-navy); margin-bottom: 6px; }
+.home-card-desc { font-size: 12px; color: var(--energy-muted); line-height: 1.6; margin-bottom: 14px; }
+.home-card-btn { font-size: 11px; font-weight: 500; color: var(--energy-blue); }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1200px) {
+  .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1150px) and (min-width: 761px) {
+  .charts-2col { grid-template-columns: 1fr; }
+  .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1050px) {
+  .charts-2col, .charts-6040 { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .app-wrapper { display: block; }
+  .sidebar { width: 100%; min-height: auto; height: auto; position: relative; }
+  .sidebar-logo { width: 125px; height: 125px; }
+  .main-content { padding: 20px 14px; }
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sidebar-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .sidebar-filters .normal-badge { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .kpi-row { grid-template-columns: 1fr; }
+  .sidebar-filters { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Interacción ejecutiva y modo móvil
+   ============================================================ */
+.interaction-feedback {
+  display: block;
+  margin: -10px 0 14px;
+  padding: 7px 11px;
+  min-height: 30px;
+  border-left: 3px solid var(--energy-blue);
+  border-radius: 0 6px 6px 0;
+  background: #F7F9FC;
+  color: var(--energy-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.interaction-feedback b { color: var(--energy-blue); }
+.mobile-sidebar-toggle {
+  display: none;
+  border: 1px solid var(--energy-border);
+  background: #fff;
+  color: var(--energy-navy);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.dashboard-graph .plotly .hovertext,
+.dashboard-graph .plotly .legendtext,
+.dashboard-graph .plotly .xtick text,
+.dashboard-graph .plotly .ytick text {
+  font-family: 'DM Sans', Arial, sans-serif !important;
+}
+
+@media (max-width: 760px) {
+  .mobile-sidebar-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .sidebar {
+    display: none;
+    width: min(310px, 88vw);
+    min-height: 100vh;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 10000;
+    overflow-y: auto;
+    box-shadow: 10px 0 30px rgba(16,39,79,.24);
+  }
+  .sidebar.mobile-open { display: flex; }
+  .sidebar-logo { width: 180px; height: 180px; }
+  .main-content { min-height: 100vh; }
+}
+
+/* ============================================================
+   V13 — Compactación, heatmap + análisis y paletas Home
+   ============================================================ */
+.heatmap-analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+.heatmap-analysis-grid > .chart-card { margin-bottom: 0; min-width: 0; display: flex; flex-direction: column; }
+.heatmap-analysis-grid > .chart-card .dashboard-graph { flex: 0 0 auto; }
+.heatmap-analysis-grid > .chart-card .chart-summary { margin-top: auto !important; }
+.analysis-card {
+  padding: 18px 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+}
+.analysis-item {
+  position: relative;
+  padding: 9px 0 9px 14px;
+  margin: 0;
+  color: var(--energy-muted);
+  font-size: 11px;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--energy-grid);
+}
+.analysis-item:last-child { border-bottom: 0; }
+.analysis-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--energy-cyan);
+}
+.home-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.palette-block {
+  margin-bottom: 0 !important;
+  padding: 14px 16px !important;
+}
+.palette-swatches {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 7px !important;
+}
+.palette-swatch {
+  min-width: 0 !important;
+  max-width: none !important;
+}
+.palette-swatch > div:first-child {
+  height: 42px !important;
+  padding: 5px 6px !important;
+  font-size: 8px !important;
+  border-radius: 7px 7px 0 0 !important;
+  overflow: hidden;
+}
+.palette-swatch > div:last-child {
+  padding: 5px 6px !important;
+  min-height: 34px !important;
+  border-radius: 0 0 7px 7px !important;
+}
+.palette-swatch > div:last-child > div:first-child { font-size: 9px !important; }
+.palette-swatch > div:last-child > div:last-child { font-size: 8px !important; line-height: 1.25; }
+
+@media (max-width: 1000px) {
+  .heatmap-analysis-grid, .home-palette-grid { grid-template-columns: 1fr; }
+}
+
+/* Componentes complementarios del nuevo dashboard de cumplimiento */
+.analysis-card { line-height: 1.5; }
+.analysis-item { color: var(--energy-muted); font-size: 11px; line-height: 1.55; margin: 7px 0; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 10px; color: var(--energy-text); }
+.data-table th { background: var(--energy-navy); color: #fff; text-align: left; padding: 9px 7px; font-weight: 600; }
+.data-table td { padding: 8px 7px; border-bottom: 1px solid var(--energy-grid); }
+.data-table tr:nth-child(even) td { background: #F2F6FA; }
+.data-table tr:hover td { background: #EAF1FB; }
+.mobile-sidebar-toggle { display:none; }
+@media (max-width: 760px) {
+  .app-wrapper { display:block; }
+  .sidebar { width:100%; min-height:auto; height:auto; position:relative; }
+  .sidebar-logo { width:125px; height:125px; }
+  .main-content { padding:20px 14px; }
+  .kpi-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .charts-2col,.charts-6040 { grid-template-columns:1fr; }
+  .sidebar-filters { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; }
+}
+@media (max-width:520px) {
+  .kpi-row { grid-template-columns:1fr; }
+  .sidebar-filters { grid-template-columns:1fr; }
+}
+
+/* Ajuste general de legibilidad solicitado para todas las secciones. */
+.chart-title { font-size: 14px !important; line-height: 1.45 !important; }
+.chart-subtitle, .analysis-item { font-size: 13px !important; line-height: 1.6 !important; }
+.filter-label { font-size: 10px; }
+.filter-hint { font-size: 9px; }
+.author-name { font-size: 11px; }
+
+
+/* Ajustes de la sección Territorio y tipologías — versión 1.7 */
+.territory-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+.territory-top-grid > .chart-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.territory-top-grid .dashboard-graph {
+  width: 100% !important;
+  min-width: 0;
+}
+.territory-table-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+.territory-table {
+  width: 100% !important;
+  table-layout: fixed;
+  font-size: 12px !important;
+}
+.territory-table th {
+  font-size: 11px !important;
+  padding: 11px 10px !important;
+}
+.territory-table td {
+  font-size: 12px !important;
+  padding: 10px !important;
+  overflow-wrap: anywhere;
+}
+.territory-table th:nth-child(1), .territory-table td:nth-child(1) { width: 22%; }
+.territory-table th:nth-child(2), .territory-table td:nth-child(2) { width: 22%; }
+.territory-table th:nth-child(3), .territory-table td:nth-child(3) { width: 14%; text-align: center; }
+.territory-table th:nth-child(4), .territory-table td:nth-child(4) { width: 14%; text-align: center; }
+.territory-table th:nth-child(5), .territory-table td:nth-child(5) { width: 28%; text-align: center; }
+@media (max-width: 900px) {
+  .territory-top-grid { grid-template-columns: 1fr; }
+}
+
+/* Versión 1.8 — mapa territorial sin leyenda y con mayor área útil */
+.territory-top-grid > .chart-card:first-child .dashboard-graph {
+  width: 100% !important;
+  min-height: 620px !important;
+}
+.territory-top-grid > .chart-card:first-child .js-plotly-plot,
+.territory-top-grid > .chart-card:first-child .plot-container,
+.territory-top-grid > .chart-card:first-child .svg-container {
+  width: 100% !important;
+}
+
+
+/* Versión 1.11 — tabla territorial compacta y autores adicionales */
+.territory-table-card {
+  padding-bottom: 10px !important;
+}
+.territory-table {
+  font-size: 10px !important;
+  line-height: 1.12 !important;
+}
+.territory-table th {
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  padding: 6px 8px !important;
+  white-space: normal;
+}
+.territory-table td {
+  font-size: 10px !important;
+  line-height: 1.12 !important;
+  padding: 5px 8px !important;
+}
+.territory-table-card .chart-title {
+  margin-bottom: 7px !important;
+}
+.authors-panel .author-row {
+  margin-bottom: 7px;
+}
+.authors-panel .author-avatar {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  font-size: 9px;
+}
+.authors-panel .author-name {
+  font-size: 11px;
+}
+
+
+/* Versión 1.12 — seis KPI en una sola fila en las secciones gerenciales */
+.kpi-row-six {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: stretch;
+  width: 100%;
+}
+.kpi-row-six .kpi-card {
+  min-width: 0;
+  min-height: 96px;
+  padding: 11px 8px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-wrap: anywhere;
+}
+.kpi-row-six .kpi-label {
+  font-size: 9px !important;
+  line-height: 1.25 !important;
+  letter-spacing: .035em !important;
+  margin-bottom: 5px !important;
+}
+.kpi-row-six .kpi-value {
+  font-size: clamp(18px, 1.65vw, 25px) !important;
+  line-height: 1.08 !important;
+  white-space: nowrap;
+}
+.kpi-row-six .kpi-delta {
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  margin-top: 5px !important;
+}
+
+/* En tabletas, se prioriza la lectura y se permiten dos filas de KPI. */
+@media (max-width: 1000px) {
+  .kpi-row-six {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 760px) {
+  .kpi-row-six {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+}
+@media (max-width: 430px) {
+  .kpi-row-six {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* Versión 2.0 — contexto de datos, KPI de texto y red de transmisión */
+.page-context {
+  margin: -14px 0 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--energy-muted);
+}
+.kpi-row-six .kpi-value.kpi-value-text,
+.kpi-value.kpi-value-text {
+  font-size: clamp(14px, 1.15vw, 17px) !important;
+  white-space: normal !important;
+  line-height: 1.2 !important;
+}
+.network-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+.network-grid > .chart-card {
+  min-width: 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+.map-note {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--energy-muted);
+  margin-top: 2px;
+}
+@media (max-width: 1100px) {
+  .network-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Versión 2.1 — un único mapa integrado de red y riesgo municipal */
+.integrated-map-card {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+.integrated-map-card iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  border: 0;
+  display: block;
+  border-radius: 8px;
+}
+.integrated-map-card .chart-subtitle {
+  max-width: 1200px;
+}
+@media (max-width: 900px) {
+  .integrated-map-card {
+    padding: 14px !important;
+  }
+}
+
+
+/* ============================================================
+   Guía de lectura del mapa (antes solo estaba en style.css de la raíz,
+   que Dash no sirve; se integra aquí para que se aplique)
+   ============================================================ */
+.map-guide { margin: 6px 0 12px; border: 1px solid var(--energy-border); border-radius: 10px; background: #F7F9FC; }
+.map-guide > summary { cursor: pointer; padding: 9px 14px; font-size: 13px; font-weight: 700; color: var(--energy-blue); list-style-position: inside; }
+.map-guide[open] > summary { border-bottom: 1px solid var(--energy-grid); }
+.map-guide-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 12px 14px 4px; }
+.map-guide-block { background: #fff; border: 1px solid var(--energy-grid); border-radius: 8px; padding: 10px 12px; }
+.map-guide-title { font-size: 12.5px; font-weight: 700; color: var(--energy-navy); margin-bottom: 6px; }
+.map-guide-block ul { list-style: none; }
+.map-guide-block li { font-size: 12px; line-height: 1.5; color: var(--energy-text); margin-bottom: 3px; }
+.map-guide-example { margin: 8px 14px 12px; padding: 8px 12px; border-left: 3px solid var(--energy-blue); background: #fff; border-radius: 0 6px 6px 0; font-size: 12px; line-height: 1.5; color: var(--energy-muted); }
+.map-guide-example b { color: var(--energy-navy); }
+@media (max-width: 1200px) { .map-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .map-guide-grid { grid-template-columns: 1fr; } }
+
+
+/* ============================================================
+   V3 — REDISEÑO UX/UI
+   1) Barra superior con marca + filtros + modo oscuro
+   2) Vistas de pantalla completa: dos gráficas, sin scroll
+   3) Modo oscuro con la misma gama azul de la marca
+   ============================================================ */
+
+/* ---------- Tokens de color (claro = valores originales) ---------- */
+:root {
+  --bg: #F4F7FB;
+  --surface: #FFFFFF;
+  --surface-2: #F7F9FC;
+  --border: #D0D8E8;
+  --ink: #1A2540;
+  --ink-strong: #10274F;
+  --ink-muted: #53627A;
+  --grid: #E8EDF4;
+  --chrome: #10274F;
+  --chrome-line: rgba(152,188,248,.18);
+  --chip-bg: #EBF3FF;
+  --chip-border: #C9DAF5;
+  --accent-text: #1F4D9C;
+  --dd-bg: #FFFFFF;
+  --dd-text: #1A2540;
+  --dd-muted: #53627A;
+  --dd-border: #D8DFEA;
+  --dd-hover: #EFF3F8;
+  --topbar-h: 68px;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0C1D3C;
+  --surface: #10274F;           /* azul profundo de la marca */
+  --surface-2: #14305F;
+  --border: #25437C;
+  --ink: #E8EEF9;
+  --ink-strong: #F2F6FD;
+  --ink-muted: #A9B8D3;
+  --grid: #223D6B;
+  --chrome: #081429;
+  --chrome-line: rgba(152,188,248,.16);
+  --chip-bg: #183B78;           /* azul marino de la marca */
+  --chip-border: #2B55A0;
+  --accent-text: #8DB6F7;
+  --dd-bg: #0E2347;
+  --dd-text: #E8EEF9;
+  --dd-muted: #A9B8D3;
+  --dd-border: #2A4A82;
+  --dd-hover: #183B78;
+  /* Las variables originales siguen alimentando el CSS heredado */
+  --energy-text: #E8EEF9;
+  --energy-muted: #A9B8D3;
+  --energy-grid: #223D6B;
+  --energy-border: #25437C;
+  --energy-surface: #10274F;
+  --energy-background: #0C1D3C;
+  color-scheme: dark;
+}
+
+html, body { height: 100%; background: var(--bg); color: var(--ink); }
+body { transition: background-color .2s ease, color .2s ease; }
+
+/* ---------- Estructura: barra superior + (lateral | contenido) ---------- */
+.app-shell { display: flex; flex-direction: column; height: 100vh; }
+.app-body { flex: 1 1 auto; min-height: 0; display: flex; }
+
+.topbar {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 50;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--chrome-line);
+}
+.topbar-brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; min-width: 0; }
+.topbar-logo { width: 56px; height: 56px; object-fit: contain; display: block; }
+.topbar-brand-text { min-width: 0; }
+.tb-title { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+.tb-tag { color: #98bcf8; font-size: 9px; letter-spacing: .18em; margin-top: 3px; white-space: nowrap; }
+
+.topbar-filters {
+  margin-left: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+.tb-field { width: 168px; min-width: 0; }
+.tb-label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .10em;
+  color: rgba(255,255,255,.62);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.topbar-actions { display: flex; align-items: flex-end; gap: 8px; flex: 0 0 auto; align-self: center; padding-top: 15px; }
+.topbar-filters .tb-reset { align-self: flex-end; }
+
+.tb-btn {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(152,188,248,.34);
+  border-radius: 8px;
+  background: rgba(48,120,242,.14);
+  color: #e2e8f2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease;
+}
+.tb-btn:hover { background: rgba(48,120,242,.30); border-color: rgba(152,188,248,.70); }
+.tb-btn:focus-visible, .nav-link:focus-visible, .view-tab:focus-visible, .info-dot:focus-visible {
+  outline: 2px solid #8DB6F7; outline-offset: 2px;
+}
+:root:not([data-theme="dark"]) .ti-sun { display: none; }
+[data-theme="dark"] .ti-moon { display: none; }
+.tb-menu, .tb-filters-toggle { display: none; }
+
+/* Selectores de la barra superior (compactos, una sola línea) */
+.topbar-filters .dash-dropdown { width: 100% !important; margin: 0; }
+.topbar-filters .Select-control {
+  height: 34px !important;
+  min-height: 34px !important;
+  width: 100% !important;
+  background: var(--dd-bg) !important;
+  border: 1px solid var(--dd-border) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+}
+.topbar-filters .Select-control:hover,
+.topbar-filters .Select.is-focused .Select-control {
+  border-color: var(--energy-cyan) !important;
+  box-shadow: 0 0 0 1px rgba(48,120,242,.25) !important;
+}
+.topbar-filters .Select--multi .Select-multi-value-wrapper { display: flex; flex-wrap: nowrap; overflow: hidden; }
+.topbar-filters .Select--multi .Select-value { flex: 0 0 auto; margin: 4px 2px !important; }
+.topbar-filters .Select-placeholder,
+.topbar-filters .Select-value-label,
+.topbar-filters .Select-input > input { color: var(--dd-text) !important; font-size: 11px !important; }
+.topbar-filters .Select-placeholder { color: var(--dd-muted) !important; line-height: 32px !important; }
+.topbar-filters .Select-value { color: var(--dd-text) !important; }
+.topbar-filters .Select--multi .Select-value {
+  background: var(--dd-hover) !important;
+  border: 1px solid var(--dd-border) !important;
+  border-radius: 4px !important;
+  color: var(--dd-text) !important;
+}
+.topbar-filters .Select-value-icon { color: var(--dd-muted) !important; border-right: 1px solid var(--dd-border) !important; }
+.topbar-filters .Select--multi .Select-value-icon:hover { background: rgba(226,75,74,.18) !important; color: #ff8d8c !important; }
+.topbar-filters .Select-arrow { border-color: var(--dd-muted) transparent transparent !important; }
+.topbar-filters .Select-clear { color: var(--dd-muted) !important; font-size: 14px !important; }
+.topbar-filters .Select-menu-outer {
+  z-index: 9999 !important;
+  min-width: 230px;
+  max-height: 260px !important;
+  background: var(--dd-bg) !important;
+  border: 1px solid var(--dd-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.28) !important;
+  overflow: hidden !important;
+}
+.topbar-filters .Select-option {
+  min-height: 34px !important;
+  padding: 9px 10px !important;
+  color: var(--dd-text) !important;
+  background: var(--dd-bg) !important;
+  font-size: 11px !important;
+}
+.topbar-filters .Select-option.is-focused,
+.topbar-filters .Select-option:hover { background: var(--dd-hover) !important; }
+
+/* ---------- Barra lateral: solo navegación ---------- */
+.sidebar {
+  width: 208px;
+  height: auto;
+  min-height: 0;
+  position: static;
+  flex: 0 0 auto;
+  background: var(--chrome);
+  border-right: 1px solid var(--chrome-line);
+  overflow-y: auto;
+}
+.sidebar-note { margin-top: auto; padding: 14px 14px 0; }
+.sidebar-note .normal-badge { margin: 0 0 6px; }
+.sidebar-note .filter-hint { margin: 0 2px; font-size: 10px; }
+.sidebar .authors-panel { margin-top: 10px; }
+
+.main-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 22px 16px;
+  overflow-y: auto;
+}
+#page-content { height: 100%; }
+
+/* ---------- Página: cabecera compacta ---------- */
+.page { height: 100%; min-height: 520px; display: flex; flex-direction: column; gap: 12px; }
+.page-header {
+  flex: 0 0 auto;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.page-header-text { min-width: 0; flex: 1 1 auto; }
+.page-title-row { display: flex; align-items: center; gap: 8px; }
+.page-title { font-size: 19px; color: var(--ink-strong); }
+.page-subtitle {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.info-dot {
+  width: 18px; height: 18px; flex: 0 0 18px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 50%;
+  font-size: 11px; color: var(--ink-muted); cursor: help;
+}
+.info-dot:hover { color: var(--accent-text); border-color: var(--accent-text); }
+.filter-chips { flex: 0 1 auto; max-width: 48%; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; max-height: 50px; overflow: hidden; }
+.chips-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.chip {
+  max-width: 240px; padding: 3px 10px; border-radius: 999px;
+  background: var(--chip-bg); border: 1px solid var(--chip-border);
+  color: var(--accent-text); font-size: 11px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.filter-hint-inline { flex: 0 0 auto; padding-top: 6px; font-size: 11px; color: var(--ink-muted); white-space: nowrap; }
+
+/* ---------- KPI compactos ---------- */
+.page .kpi-row { flex: 0 0 auto; margin: 0; gap: 10px; }
+.page .kpi-card { padding: 8px 10px; border-radius: 10px; background: var(--surface); border-color: var(--border); }
+.page .kpi-row-six .kpi-card { min-height: 68px !important; padding: 8px 8px !important; }
+.page .kpi-card.danger  { border-top-color: var(--energy-red); }
+.page .kpi-card.warning { border-top-color: var(--energy-amber); }
+.page .kpi-card.info    { border-top-color: var(--energy-blue); }
+.page .kpi-card.ok      { border-top-color: var(--energy-green); }
+[data-theme="dark"] .page .kpi-card.info { border-top-color: var(--energy-cyan); }
+.kpi-label { color: var(--ink-muted); }
+.kpi-value { color: var(--ink-strong); }
+.page .kpi-value { font-size: clamp(17px, 1.5vw, 22px) !important; }
+.kpi-delta { color: var(--ink-muted); }
+.page .kpi-delta {
+  font-size: 10px !important; line-height: 1.25 !important; margin-top: 3px !important;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.page .kpi-row-six .kpi-label { font-size: 9px !important; margin-bottom: 3px !important; }
+
+/* ---------- Vistas (pestañas): una vista = dos gráficas = una pantalla ---------- */
+.view-tabs-wrap { flex: 1 1 auto; min-height: 0; display: flex !important; flex-direction: column !important; border: 0 !important; }
+.view-tabs { flex: 0 0 auto; display: flex !important; flex-direction: row !important; gap: 6px; height: auto !important; border: 0 !important; background: transparent !important; margin-bottom: 10px; }
+.view-tabs .view-tab {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 6px 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  background: var(--surface) !important;
+  color: var(--ink-muted) !important;
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.view-tabs .view-tab:hover { border-color: var(--energy-cyan) !important; color: var(--ink-strong) !important; }
+.view-tabs .view-tab--selected {
+  background: var(--energy-blue) !important;
+  border-color: var(--energy-blue) !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .view-tabs .view-tab--selected { background: var(--energy-cyan) !important; border-color: var(--energy-cyan) !important; }
+.view-content { flex: 1 1 auto; min-height: 0; display: flex !important; flex-direction: column !important; border: 0 !important; padding: 0 !important; background: transparent !important; }
+.view-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+
+/* ---------- Tarjetas que llenan el alto disponible ---------- */
+.chart-card, .kpi-card { background: var(--surface); border-color: var(--border); }
+.chart-title, .page-title, .map-guide-title { color: var(--ink-strong) !important; }
+.chart-card .chart-subtitle, .chart-subtitle, .analysis-item, .page-context, .map-note { color: var(--ink-muted) !important; }
+
+.charts-2col.fit {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 14px;
+}
+.charts-2col.fit.single { grid-template-columns: minmax(0, 1fr); }
+.charts-2col.fit > .chart-card {
+  margin: 0;
+  min-height: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chart-card .chart-title {
+  flex: 0 0 auto;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  margin: 0 0 4px !important;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.chart-card .chart-subtitle {
+  flex: 0 0 auto;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  margin: 4px 0 0 !important;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+/* La gráfica ocupa exactamente el contenedor: se posiciona en absoluto dentro de él,
+   así no depende de cuántos <div> intermedios genere dcc.Graph (Dash 3 o 4). */
+.chart-graph { flex: 1 1 0; min-height: 160px; position: relative; width: 100%; }
+.chart-graph .js-plotly-plot {
+  position: absolute !important;
+  top: 0; right: 0; bottom: 0; left: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.chart-graph .plot-container,
+.chart-graph .svg-container { width: 100% !important; height: 100% !important; }
+
+.analysis-card { background: var(--surface) !important; overflow-y: auto !important; }
+.analysis-card .analysis-item { font-size: 13px !important; border-bottom-color: var(--grid); }
+
+/* Mapa: ocupa el alto restante de la vista */
+.integrated-map-card { flex: 1 1 auto; min-height: 0; margin: 0; padding: 12px 14px; display: flex; flex-direction: column; overflow: hidden; }
+.integrated-map-card .map-frame { flex: 1 1 auto; height: auto; min-height: 320px; width: 100%; }
+.integrated-map-card .map-guide { flex: 0 0 auto; margin: 2px 0 8px; max-height: 40vh; overflow-y: auto; }
+.integrated-map-card .map-note { flex: 0 0 auto; margin-top: 4px; font-size: 10.5px; }
+.map-guide { background: var(--surface-2); border-color: var(--border); }
+.map-guide > summary, .map-guide-example b { color: var(--accent-text); }
+.map-guide-block { background: var(--surface); border-color: var(--grid); }
+.map-guide-block li { color: var(--ink); }
+.map-guide-example { background: var(--surface); color: var(--ink-muted); border-left-color: var(--accent-text); }
+
+/* ---------- Modo oscuro: ajustes de componentes sueltos ---------- */
+[data-theme="dark"] .integrated-map-card .map-frame { filter: brightness(.86) contrast(1.04); }
+[data-theme="dark"] .home-corporate-card div { color: var(--ink) !important; border-color: var(--grid) !important; }
+[data-theme="dark"] .palette-swatch > div:last-child { background: var(--surface-2) !important; border-color: var(--border) !important; }
+[data-theme="dark"] .palette-swatch > div:last-child * { color: var(--ink) !important; }
+[data-theme="dark"] .palette-swatch > div:first-child { border-color: var(--border) !important; }
+[data-theme="dark"] .home-card { background: var(--surface); }
+[data-theme="dark"] .data-table td { background: transparent; }
+[data-theme="dark"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #2B4A80; border-radius: 6px; }
+[data-theme="dark"] ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .tb-field { width: 140px; }
+  .tb-title { font-size: 12px; }
+}
+/* Pantallas medianas: los filtros se pliegan bajo la barra superior */
+@media (max-width: 1100px) {
+  .tb-filters-toggle { display: inline-flex; align-items: center; }
+  .topbar-filters {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-wrap: wrap; padding: 12px 18px 14px; gap: 10px;
+    background: var(--chrome); border-bottom: 1px solid var(--chrome-line);
+    box-shadow: 0 12px 24px rgba(0,0,0,.25);
+  }
+  .topbar.filters-open .topbar-filters { display: flex; }
+  .topbar-actions { margin-left: auto; padding-top: 0; align-self: center; }
+  .tb-field { width: calc(50% - 5px); }
+}
+/* Sin espacio para dos gráficas lado a lado: se apilan y el contenido hace scroll */
+@media (max-width: 1100px) {
+  .page { height: auto; min-height: 0; }
+  .view-tabs-wrap, .view-content, .view-body { display: block !important; }
+  .charts-2col.fit { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .charts-2col.fit > .chart-card { height: 380px; }
+  .integrated-map-card .map-frame { height: 460px; min-height: 460px; }
+  .filter-chips { max-width: 100%; justify-content: flex-start; }
+  .page-header { flex-direction: column; gap: 6px; }
+}
+/* Móvil: el menú lateral se abre como panel */
+@media (max-width: 900px) {
+  .tb-menu { display: inline-flex; align-items: center; justify-content: center; width: 34px; padding: 0; font-size: 16px; }
+  .sidebar {
+    display: none;
+    position: fixed; top: var(--topbar-h); left: 0; bottom: 0;
+    width: min(270px, 86vw); height: auto; min-height: 0;
+    z-index: 40;
+    box-shadow: 10px 0 30px rgba(0,0,0,.35);
+  }
+  .sidebar.mobile-open { display: flex; }
+  .main-content { padding: 12px 12px 16px; min-height: 0; }
+  .tb-tag { display: none; }
+}
+@media (max-width: 560px) {
+  :root { --topbar-h: 60px; }
+  .topbar { padding: 0 10px; gap: 8px; }
+  .topbar-logo { width: 44px; height: 44px; }
+  .tb-title { display: none; }
+  .tb-field { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+
+/* ---------- Storytelling: condiciones registradas y evidencia textual ---------- */
+.story-view {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: column; gap: 10px; padding: 0 2px 8px;
+}
+.story-view > .charts-2col.fit { flex: 0 0 390px; min-height: 390px; }
+.story-view > .analysis-card { flex: 0 0 auto; max-height: 150px; padding: 12px 16px; }
+.story-view .analysis-item { margin: 5px 0; }
+.story-detail-card { flex: 0 0 auto; min-height: 230px; overflow: hidden; }
+.story-table-wrap { width: 100%; overflow: auto; max-height: 290px; border: 1px solid var(--border); border-radius: 8px; }
+.story-data-table { width: 100%; border-collapse: collapse; font-size: 11px; color: var(--ink); }
+.story-data-table th { position: sticky; top: 0; z-index: 1; background: var(--energy-blue); color: #fff; text-align: left; padding: 8px 9px; white-space: nowrap; }
+.story-data-table td { padding: 7px 9px; border-bottom: 1px solid var(--grid); vertical-align: top; min-width: 85px; max-width: 280px; }
+.story-data-table td:nth-child(7) { min-width: 240px; white-space: normal; }
+.story-data-table td:nth-child(6) { min-width: 190px; white-space: normal; }
+.story-data-table tr:nth-child(even) { background: var(--surface-2); }
+.story-data-table tr:hover { background: var(--surface-2); }
+@media (max-width: 1100px) {
+  .story-view { display: flex !important; }
+  .story-view > .charts-2col.fit { flex: 0 0 auto; min-height: 0; }
+  .story-view > .charts-2col.fit > .chart-card { height: 380px; }
+  .story-view > .analysis-card { max-height: none; }
+  .story-table-wrap { max-height: 360px; }
+}
+
+/* ============================================================
+   V2.8.0 — Distribución compacta: navegación lateral y filtros
+   debajo del título de cada página.
+   ============================================================ */
+.app-shell { display:flex; flex-direction:row; height:100vh; min-height:0; }
+.app-body { display:flex; flex:1 1 auto; min-width:0; min-height:0; height:100%; }
+.sidebar {
+  width:220px; flex:0 0 220px; height:100%; min-height:0; position:relative;
+  overflow-x:hidden; overflow-y:auto; transition:width .22s ease, flex-basis .22s ease;
+  padding:0 0 10px;
+}
+.sidebar.collapsed { width:0; flex-basis:0; border-right:0; padding:0; overflow:hidden; }
+.sidebar-brand {
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  padding:12px 12px 10px; border-bottom:1px solid var(--chrome-line);
+}
+.sidebar-brand-logo { width:48px; height:48px; object-fit:contain; display:block; margin-bottom:5px; }
+.sidebar-brand-title { color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
+.sidebar-brand-tag { color:#98bcf8; font-size:8px; letter-spacing:.16em; margin-top:3px; white-space:nowrap; }
+.sidebar .section-label { padding:16px 16px 7px; }
+.sidebar .nav-link { padding:9px 16px; font-size:11px; }
+.sidebar-actions-label { margin-top:8px; border-top:1px solid var(--chrome-line); }
+.sidebar-actions { display:flex; flex-direction:column; gap:8px; padding:0 12px 12px; }
+.sidebar-action-btn {
+  width:100%; min-height:34px; display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:7px 9px; border:1px solid rgba(152,188,248,.34); border-radius:7px;
+  background:rgba(48,120,242,.13); color:#e2e8f2; font-size:10px; font-weight:700;
+  letter-spacing:.025em; cursor:pointer; white-space:nowrap;
+}
+.sidebar-action-btn:hover { background:rgba(48,120,242,.28); border-color:rgba(152,188,248,.7); }
+.sidebar .authors-panel { margin: auto 12px 4px; padding:12px 4px 2px; }
+.sidebar .author-row { padding:4px 2px; }
+.sidebar .author-avatar { width:25px; height:25px; flex-basis:25px; }
+.sidebar .author-name { font-size:9px; }
+.main-content { flex:1 1 auto; width:0; min-width:0; min-height:0; height:100%; padding:12px 18px 14px; overflow-y:auto; }
+#page-content { min-height:100%; height:100%; }
+
+/* Cabecera: título primero, filtros inmediatamente debajo. */
+.page { height:100%; min-height:560px; gap:9px; }
+.page-header { display:flex; flex:0 0 auto; flex-direction:column; align-items:stretch; gap:8px; }
+.page-heading-row { display:flex; align-items:center; gap:10px; min-width:0; }
+.page-header-text { min-width:0; flex:1 1 auto; }
+.page-title { font-size:19px; }
+.page-subtitle { white-space:normal; font-size:11px; }
+.sidebar-toggle-btn {
+  flex:0 0 34px; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--accent-text);
+  font-size:18px; line-height:1; cursor:pointer;
+}
+.sidebar-toggle-btn:hover { background:var(--chip-bg); border-color:var(--accent-text); }
+.page-filter-row { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; }
+.page-filter-controls { display:grid; grid-template-columns:repeat(4,minmax(125px,1fr)); gap:8px; flex:1 1 auto; min-width:0; }
+.page-filter-controls .tb-field { width:auto; min-width:0; }
+.page-filter-controls .tb-label { color:var(--ink-muted); font-size:8px; margin:0 0 2px 2px; }
+.page-filter-controls .dash-dropdown { width:100% !important; margin:0; }
+.page-filter-controls .Select-control { height:32px !important; min-height:32px !important; background:var(--surface) !important; border-color:var(--border) !important; border-radius:6px !important; }
+.page-filter-controls .Select-placeholder,
+.page-filter-controls .Select-value-label,
+.page-filter-controls .Select-input > input { color:var(--ink) !important; font-size:10px !important; }
+.page-filter-controls .Select-placeholder { line-height:30px !important; }
+.page-filter-controls .Select-menu-outer { z-index:1000 !important; background:var(--surface) !important; border-color:var(--border) !important; }
+.page-filter-controls .Select-option { background:var(--surface) !important; color:var(--ink) !important; font-size:10px !important; }
+.page-filter-controls .Select-option.is-focused,
+.page-filter-controls .Select-option:hover { background:var(--surface-2) !important; }
+.page-filter-row .filter-hint-inline { flex:0 0 auto; max-width:230px; white-space:normal; text-align:right; font-size:9px; }
+.page-filter-row .filter-chips { flex:0 1 36%; max-width:36%; max-height:38px; }
+.page-filter-row .chip { font-size:9px; padding:2px 7px; }
+
+/* Storytelling: tres paneles con dos gráficas apiladas a la izquierda
+   y una visualización temporal de mayor tamaño a la derecha. */
+.story-grid {
+  flex:1 1 auto; min-height:0; min-width:0; display:grid; gap:10px;
+}
+.story-grid-three {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,minmax(0,1fr));
+}
+.story-grid-three > .chart-card { min-height:0; margin:0; }
+.story-grid-three > .chart-card:nth-child(1) { grid-column:1; grid-row:1; }
+.story-grid-three > .chart-card:nth-child(2) { grid-column:1; grid-row:2; }
+.story-grid-three > .chart-card:nth-child(3) { grid-column:2; grid-row:1 / span 2; }
+.story-grid-three > .chart-card:nth-child(3) .chart-graph { min-height:260px; }
+
+/* Argumento 3 · distribución afinada para las gráficas de prioridad */
+.story-prioritization {
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+}
+.story-prioritization > .chart-card:nth-child(1),
+.story-prioritization > .chart-card:nth-child(2) {
+  min-width: 0;
+}
+.story-prioritization .chart-graph {
+  min-width: 0;
+}
+.story-grid-backlog {
+  flex:1 0 470px; min-height:470px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,minmax(0,1fr));
+}
+.story-grid-backlog > .chart-card { min-height:0; margin:0; }
+.story-grid-backlog > .chart-card:nth-child(1) { grid-column:1; grid-row:1; }
+.story-grid-backlog > .chart-card:nth-child(2) { grid-column:1; grid-row:2; }
+.story-grid-backlog > .chart-card:nth-child(3) { grid-column:2; grid-row:1; }
+.story-grid-backlog > .chart-card:nth-child(4) { grid-column:2; grid-row:2; }
+.story-grid .chart-card { padding:9px 11px; }
+.story-grid .chart-card .chart-title { font-size:11px !important; line-height:1.25 !important; }
+.story-grid .chart-card .chart-subtitle { font-size:9px !important; line-height:1.3 !important; -webkit-line-clamp:2; }
+.story-grid .chart-graph { min-height:100px; }
+.page-pending { height:auto; min-height:100%; }
+.page-pending .story-grid-backlog { flex:0 0 500px; }
+.story-extra { flex:0 0 auto; margin-top:0; border:1px solid var(--border); border-radius:9px; background:var(--surface); color:var(--ink); }
+.story-extra > summary { padding:8px 12px; cursor:pointer; color:var(--accent-text); font-size:11px; font-weight:700; }
+.story-extra[open] { padding-bottom:10px; }
+.story-extra-card { margin:8px 10px 0; }
+.story-extra .story-table-wrap { max-height:260px; }
+
+/* El mapa pasa a ser el único contenido de la página territorial. */
+.page-territory { min-height:560px; }
+.page-territory .territory-map-card { flex:1 1 auto; min-height:0; margin:0; }
+.page-territory .territory-map-card .map-frame { flex:1 1 auto; min-height:340px; height:auto; }
+
+@media (max-width:1100px) {
+  .main-content { padding:10px 12px 14px; }
+  .page { height:auto; min-height:0; }
+  .page-filter-row { align-items:flex-start; flex-direction:column; }
+  .page-filter-controls { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .page-filter-row .filter-chips, .page-filter-row .filter-hint-inline { max-width:100%; width:100%; text-align:left; }
+  .story-grid-three, .story-grid-backlog { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:none; min-height:0; }
+  .story-grid-three > .chart-card, .story-grid-backlog > .chart-card { grid-column:1 !important; grid-row:auto !important; height:360px; }
+  .story-grid-three > .chart-card:nth-child(3) .chart-graph { min-height:180px; }
+  .story-grid-backlog { flex:0 0 auto; }
+  .page-pending .story-grid-backlog { flex:0 0 auto; }
+  .page-territory .territory-map-card { min-height:580px; }
+}
+@media (max-width:700px) {
+  .sidebar { position:fixed; z-index:100; top:0; left:0; bottom:0; height:100vh; box-shadow:8px 0 24px rgba(0,0,0,.24); }
+  .sidebar.collapsed { transform:translateX(-100%); width:220px; flex-basis:220px; }
+  .page-heading-row { align-items:flex-start; }
+  .page-title { font-size:17px; }
+  .page-filter-controls { grid-template-columns:minmax(0,1fr); }
+  .page-filter-controls .tb-field { width:100%; }
+}
+
+/* Ajuste estructural: los controles permanecen fuera del contenido dinámico,
+   pero se muestran justo debajo del nombre de la página. */
+.main-content { display:flex; flex-direction:column; align-items:stretch; }
+#page-header-content { flex:0 0 auto; min-width:0; }
+#page-content { flex:1 1 auto; height:auto; min-height:0; min-width:0; }
+#page-content > .page { height:100%; min-height:0; }
+.page-filter-toolbar { display:grid; grid-template-columns:repeat(4,minmax(130px,1fr)); gap:8px; flex:0 0 auto; margin:0 0 8px; min-width:0; }
+.page-heading-row { align-items:center; }
+.page-heading-row .filter-chips { max-width:38%; }
+.page-heading-row .filter-hint-inline { font-size:9px; white-space:nowrap; }
+@media (max-width:1100px) {
+  #page-content > .page { height:auto; min-height:0; }
+  .page-filter-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:700px) {
+  .page-filter-toolbar { grid-template-columns:minmax(0,1fr); }
+  .page-heading-row { align-items:flex-start; }
+  .page-heading-row .filter-chips { max-width:100%; }
+}
+.main-heading-shell { display:flex; align-items:center; gap:10px; flex:0 0 auto; min-width:0; }
+.main-heading-shell #page-header-content { flex:1 1 auto; min-width:0; }
+.main-heading-shell .page-heading-row { width:100%; }
+#page-content > .page.page-pending { height:auto; min-height:100%; }
+
+
+/* Filtros globales dentro de la barra lateral, debajo de las acciones. */
+.sidebar-filters {
+  padding: 0 12px 14px;
+  flex: 0 0 auto;
+}
+.sidebar-filters .page-filter-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+}
+.sidebar-filters .tb-field {
+  width: 100%;
+  min-width: 0;
+}
+.sidebar-filters .tb-label {
+  color: rgba(255,255,255,.72);
+  font-size: 8px;
+  letter-spacing: .09em;
+  margin: 0 0 3px 2px;
+}
+.sidebar-filters .dash-dropdown {
+  width: 100% !important;
+  margin: 0;
+}
+.sidebar-filters .Select-control {
+  min-height: 34px !important;
+  height: auto !important;
+  background: #fff !important;
+  border: 1px solid rgba(152,188,248,.42) !important;
+  border-radius: 6px !important;
+}
+.sidebar-filters .Select-placeholder,
+.sidebar-filters .Select-value-label,
+.sidebar-filters .Select-input > input {
+  color: #263b5d !important;
+  font-size: 10px !important;
+}
+.sidebar-filters .Select-placeholder {
+  line-height: 32px !important;
+}
+.sidebar-filters .Select-value {
+  max-width: calc(100% - 30px);
+}
+.sidebar-filters .Select-menu-outer {
+  z-index: 3000 !important;
+  background: #fff !important;
+  border-color: #cbd5e1 !important;
+  color: #263b5d !important;
+  max-height: 220px !important;
+}
+.sidebar-filters .Select-menu {
+  max-height: 218px !important;
+}
+.sidebar-filters .Select-option {
+  background: #fff !important;
+  color: #263b5d !important;
+  font-size: 10px !important;
+}
+.sidebar-filters .Select-option.is-focused,
+.sidebar-filters .Select-option:hover {
+  background: #eaf1fb !important;
+}
+.sidebar-filters-label {
+  margin-top: 2px !important;
+  border-top: 1px solid var(--chrome-line);
+}
+.sidebar.collapsed .sidebar-filters {
+  display: none;
+}
+
+
+/* ============================================================
+   V2.8.2 — Filtros laterales y recuperación de legibilidad
+   ============================================================ */
+
+/* Los filtros son un bloque vertical propio debajo de Acciones. */
+.sidebar { overflow-y:auto; overflow-x:hidden; }
+.sidebar-filters { padding: 2px 12px 16px; }
+.sidebar-filters .page-filter-controls {
+  display:flex !important;
+  flex-direction:column !important;
+  grid-template-columns:none !important;
+  gap:10px !important;
+}
+.sidebar-filters .tb-field { width:100% !important; }
+.sidebar-filters .Select-control {
+  min-height:36px !important;
+  height:auto !important;
+}
+.sidebar-filters .Select-placeholder { line-height:34px !important; }
+.sidebar-filters .Select-menu-outer { z-index:5000 !important; }
+
+/* La página no comprime los paneles: si la pantalla es baja, aparece scroll. */
+.main-content { overflow-y:auto; overflow-x:hidden; }
+#page-content { overflow:visible; }
+#page-content > .page {
+  height:auto !important;
+  min-height:calc(100vh - 42px);
+  overflow:visible;
+}
+.page .chart-card { min-width:0; }
+.chart-graph {
+  position:relative;
+  flex:1 1 auto;
+  min-height:230px !important;
+  height:230px;
+  width:100%;
+}
+.chart-graph > .dash-graph,
+.chart-graph .js-plotly-plot,
+.chart-graph .plot-container,
+.chart-graph .svg-container {
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+}
+.chart-graph .js-plotly-plot { position:absolute !important; inset:0; }
+
+/* Resumen: dos donuts legibles a la izquierda y evolución a la derecha. */
+.story-grid-three {
+  min-height:620px !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-rows:repeat(2,minmax(285px,1fr)) !important;
+}
+.story-grid-three > .chart-card { min-height:285px !important; }
+.story-grid-three > .chart-card:nth-child(1) { grid-column:1 !important; grid-row:1 !important; }
+.story-grid-three > .chart-card:nth-child(2) { grid-column:1 !important; grid-row:2 !important; }
+.story-grid-three > .chart-card:nth-child(3) { grid-column:2 !important; grid-row:1 / span 2 !important; }
+.story-grid-three > .chart-card .chart-graph { min-height:220px !important; height:220px; }
+.story-grid-three > .chart-card:nth-child(3) .chart-graph { min-height:500px !important; height:500px; }
+
+/* Backlog: cuatro gráficas en matriz 2x2, cada una con área de trazado suficiente. */
+.story-grid-backlog {
+  min-height:680px !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-rows:repeat(2,minmax(320px,1fr)) !important;
+}
+.story-grid-backlog > .chart-card {
+  min-height:320px !important;
+  height:auto !important;
+}
+.story-grid-backlog > .chart-card .chart-graph {
+  min-height:235px !important;
+  height:235px;
+}
+
+/* Las tarjetas de cumplimiento mantienen el mismo storytelling y jerarquía. */
+.page .story-grid-three .chart-card { display:flex; flex-direction:column; }
+.page .story-grid-three .chart-subtitle {
+  font-size:10px !important;
+  line-height:1.4 !important;
+  -webkit-line-clamp:3;
+}
+
+/* Ficha corporativa: todos los datos en orden vertical; no se divide en dos columnas. */
+.home-corporate-list { display:flex; flex-direction:column; }
+.home-corporate-list > div { width:100%; }
+.home-corporate-card { max-width:100%; }
+.home-palette-grid { display:none !important; }
+
+/* Ocultar solo los elementos informativos retirados, conservando chips de filtros activos. */
+.filter-hint-inline { display:none !important; }
+
+@media (max-width:1100px) {
+  .story-grid-three,
+  .story-grid-backlog {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:none !important;
+    min-height:0 !important;
+  }
+  .story-grid-three > .chart-card,
+  .story-grid-backlog > .chart-card {
+    grid-column:1 !important;
+    grid-row:auto !important;
+    min-height:320px !important;
+  }
+  .story-grid-three > .chart-card:nth-child(3) .chart-graph {
+    min-height:250px !important;
+    height:250px;
+  }
+}
+@media (max-width:700px) {
+  .sidebar-filters { padding-left:10px; padding-right:10px; }
+  .chart-graph { min-height:240px !important; height:240px; }
+}
+
+.chart-graph > .dash-graph {
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+}
+
+
+/* ============================================================
+   V2.8.3 — Inicio corporativo y jerarquía de gráficas
+   ============================================================ */
+
+/* Inicio: composición compacta para evitar scroll en escritorio. */
+.home-layout {
+  display:grid !important;
+  grid-template-rows:130px 184px minmax(135px,1fr) !important;
+  gap:10px !important;
+  height:calc(100vh - 150px) !important;
+  min-height:460px !important;
+  max-height:700px !important;
+  overflow:hidden !important;
+}
+.home-hero {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  border-radius:13px;
+  padding:14px 24px;
+  margin:0;
+  background:linear-gradient(135deg, var(--energy-navy) 0%, var(--energy-blue) 100%);
+}
+.home-hero-content,.home-hero-copy { width:100%; min-width:0; }
+.home-hero-title-row {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:18px;
+  min-width:0;
+  margin:3px 0 2px;
+}
+.home-hero-title {
+  color:#fff;
+  font-size:clamp(20px,2.1vw,28px);
+  line-height:1.15;
+  font-weight:750;
+}
+.home-hero-emblem {
+  width:76px;
+  height:76px;
+  object-fit:contain;
+  flex:0 0 76px;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.18));
+}
+.home-hero-description {
+  max-width:780px;
+  font-size:11px;
+  line-height:1.42;
+  color:rgba(255,255,255,.9);
+}
+.home-info-row {
+  display:grid;
+  grid-template-columns:minmax(0,1.85fr) minmax(220px,.75fr);
+  gap:12px;
+  min-width:0;
+  min-height:0;
+}
+.home-corporate-card,.home-qr-card {
+  height:184px;
+  min-height:0;
+  margin:0;
+  padding:10px 16px;
+  overflow:hidden;
+}
+.home-corporate-card .chart-title,.home-qr-card .chart-title { margin-bottom:3px; }
+.home-corporate-list > div {
+  padding:3px 0 !important;
+}
+.home-corporate-list > div > div:first-child { font-size:9px !important; }
+.home-corporate-list > div > div:last-child { font-size:11px !important; line-height:1.2; }
+.home-qr-card {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:3px;
+}
+.home-qr-image {
+  width:112px;
+  height:112px;
+  object-fit:contain;
+  display:block;
+  margin:0 auto;
+}
+.home-qr-caption { font-size:10px; color:var(--ink-muted); }
+.home-qr-url {
+  max-width:100%;
+  font-size:9px;
+  color:var(--accent-text);
+  overflow-wrap:anywhere;
+  text-decoration:none;
+}
+.home-transmission-image {
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:cover;
+  object-position:center 56%;
+  border-radius:12px;
+  border:1px solid var(--border);
+}
+
+/* Resumen y cumplimiento: paneles narrativos estrechos a la izquierda,
+   evolución histórica más ancha a la derecha. */
+.story-grid-three {
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.42fr) !important;
+  grid-template-rows:repeat(2,minmax(0,1fr)) !important;
+  min-height:570px !important;
+  gap:10px !important;
+}
+.story-grid-three > .chart-card:nth-child(1) {
+  grid-column:1 !important; grid-row:1 !important;
+}
+.story-grid-three > .chart-card:nth-child(2) {
+  grid-column:1 !important; grid-row:2 !important;
+}
+.story-grid-three > .chart-card:nth-child(3) {
+  grid-column:2 !important; grid-row:1 / span 2 !important;
+}
+.story-grid-three > .chart-card:nth-child(1) .chart-graph,
+.story-grid-three > .chart-card:nth-child(2) .chart-graph {
+  min-height:205px !important;
+  height:205px !important;
+}
+.story-grid-three > .chart-card:nth-child(3) .chart-graph {
+  min-height:440px !important;
+  height:440px !important;
+}
+.story-grid-three > .chart-card { min-width:0; }
+.story-grid-three .chart-title {
+  font-size:10.5px !important;
+  line-height:1.28 !important;
+}
+
+/* En pantallas medianas y móviles se prioriza la lectura vertical. */
+@media (max-width:1100px) {
+  .home-layout {
+    height:auto !important;
+    max-height:none !important;
+    min-height:0 !important;
+    grid-template-rows:auto auto 190px !important;
+    overflow:visible !important;
+  }
+  .home-hero { min-height:145px; }
+  .home-info-row { grid-template-columns:minmax(0,1fr) 230px; }
+  .home-corporate-card,.home-qr-card { height:190px; }
+  .story-grid-three {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:none !important;
+    min-height:0 !important;
+  }
+  .story-grid-three > .chart-card {
+    grid-column:1 !important;
+    grid-row:auto !important;
+    min-height:290px !important;
+  }
+  .story-grid-three > .chart-card .chart-graph,
+  .story-grid-three > .chart-card:nth-child(3) .chart-graph {
+    min-height:235px !important;
+    height:235px !important;
+  }
+}
+@media (max-width:700px) {
+  .home-info-row { grid-template-columns:minmax(0,1fr); }
+  .home-corporate-card { height:auto; }
+  .home-qr-card { height:auto; padding:12px; }
+  .home-hero-title-row { gap:8px; }
+  .home-hero-title { font-size:19px; }
+  .home-hero-emblem { width:58px; height:58px; flex-basis:58px; }
+  .home-transmission-image { height:170px; }
+}
+
+
+/* ============================================================
+   V2.8.4 — Correcciones de legibilidad en Inicio y dona SLA
+   ============================================================ */
+.home-layout {
+  grid-template-rows:128px 196px minmax(110px,1fr) !important;
+  height:calc(100vh - 255px) !important;
+  min-height:450px !important;
+  max-height:560px !important;
+  gap:10px !important;
+  overflow:hidden !important;
+}
+.home-hero {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:22px !important;
+  min-height:0 !important;
+  padding:12px 28px !important;
+  overflow:hidden !important;
+}
+.home-hero-copy {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  width:auto !important;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.home-hero-welcome {
+  font-size:10px;
+  letter-spacing:.18em;
+  color:rgba(255,255,255,.72);
+  margin-bottom:3px;
+}
+.home-hero-title {
+  color:#fff !important;
+  font-size:clamp(21px,2.05vw,27px) !important;
+  line-height:1.16 !important;
+  font-weight:750 !important;
+  white-space:normal !important;
+  overflow-wrap:normal;
+}
+.home-hero-slogan {
+  font-size:12px;
+  color:#a9d1ff;
+  margin:5px 0 5px;
+  line-height:1.2;
+}
+.home-hero-description {
+  max-width:850px !important;
+  font-size:10.5px !important;
+  line-height:1.32 !important;
+  color:rgba(255,255,255,.92) !important;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.home-hero-emblem {
+  display:block !important;
+  width:92px !important;
+  height:92px !important;
+  flex:0 0 92px !important;
+  object-fit:contain !important;
+  margin:0 8px 0 0 !important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.18));
+}
+.home-info-row {
+  grid-template-columns:minmax(0,1.8fr) minmax(220px,.7fr) !important;
+  gap:12px !important;
+}
+.home-corporate-card,.home-qr-card {
+  height:196px !important;
+  min-height:196px !important;
+  padding:10px 16px !important;
+  overflow:hidden !important;
+}
+.home-corporate-card .chart-title { margin-bottom:5px !important; }
+.home-corporate-list > div {
+  padding:4px 0 !important;
+  line-height:1.15 !important;
+}
+.home-corporate-list > div > div:first-child {
+  font-size:9.5px !important;
+  line-height:1.15 !important;
+}
+.home-corporate-list > div > div:last-child {
+  font-size:11.5px !important;
+  line-height:1.2 !important;
+}
+.home-qr-card {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:8px !important;
+}
+.home-qr-image {
+  width:174px !important;
+  height:174px !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  margin:0 auto !important;
+}
+.home-transmission-image {
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  object-fit:cover !important;
+  object-position:center 56% !important;
+}
+
+/* El porcentaje y la leyenda de la dona quedan separados dentro del centro. */
+.story-grid-three > .chart-card:nth-child(2) .chart-graph .js-plotly-plot {
+  overflow:visible;
+}
+
+@media (max-width:1100px) {
+  .home-layout {
+    height:auto !important;
+    max-height:none !important;
+    min-height:0 !important;
+    grid-template-rows:auto auto 180px !important;
+    overflow:visible !important;
+  }
+  .home-hero { min-height:128px !important; }
+  .home-hero-emblem {
+    width:76px !important;
+    height:76px !important;
+    flex-basis:76px !important;
+  }
+  .home-info-row {
+    grid-template-columns:minmax(0,1fr) 210px !important;
+  }
+  .home-corporate-card,.home-qr-card {
+    height:196px !important;
+    min-height:196px !important;
+  }
+}
+@media (max-width:700px) {
+  .home-hero { padding:14px 16px !important; gap:8px !important; }
+  .home-hero-title { font-size:19px !important; }
+  .home-hero-emblem {
+    width:58px !important;
+    height:58px !important;
+    flex-basis:58px !important;
+    margin-right:0 !important;
+  }
+  .home-info-row { grid-template-columns:minmax(0,1fr) !important; }
+  .home-corporate-card { height:auto !important; min-height:196px !important; }
+  .home-qr-card { height:190px !important; min-height:190px !important; }
+  .home-qr-image { width:170px !important; height:170px !important; }
+  .home-transmission-image { height:180px !important; }
+}
+
+
+/* ============================================================
+   V2.8.5 — Legibilidad y jerarquía tipográfica en Inicio
+   ============================================================ */
+.home-layout {
+  grid-template-rows:148px 250px minmax(125px,1fr) !important;
+  height:calc(100vh - 205px) !important;
+  min-height:535px !important;
+  max-height:620px !important;
+  gap:10px !important;
+}
+
+/* Banner de bienvenida: título y descripción con tamaño de lectura. */
+.home-hero {
+  min-height:148px !important;
+  padding:16px 30px !important;
+}
+.home-hero-copy {
+  gap:1px;
+}
+.home-hero-welcome {
+  font-size:12px !important;
+  letter-spacing:.2em !important;
+  font-weight:700 !important;
+  margin-bottom:5px !important;
+}
+.home-hero-title {
+  font-size:clamp(27px,2.5vw,33px) !important;
+  line-height:1.2 !important;
+  letter-spacing:-.015em !important;
+  font-weight:800 !important;
+}
+.home-hero-slogan {
+  font-size:14px !important;
+  line-height:1.35 !important;
+  margin:7px 0 6px !important;
+}
+.home-hero-description {
+  max-width:950px !important;
+  font-size:12px !important;
+  line-height:1.48 !important;
+  -webkit-line-clamp:2;
+}
+.home-hero-emblem {
+  width:100px !important;
+  height:100px !important;
+  flex-basis:100px !important;
+}
+
+/* Ficha corporativa: más altura, separación y tipografía uniforme. */
+.home-corporate-card,
+.home-qr-card {
+  height:250px !important;
+  min-height:250px !important;
+  padding:13px 18px !important;
+}
+.home-corporate-card {
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-start !important;
+}
+.home-corporate-card .chart-title {
+  font-size:14px !important;
+  line-height:1.3 !important;
+  font-weight:750 !important;
+  margin:0 0 8px !important;
+}
+.home-corporate-list {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:0 !important;
+  min-height:0 !important;
+}
+.home-corporate-list > div {
+  padding:6px 0 !important;
+  border-bottom:1px solid var(--border) !important;
+}
+.home-corporate-list > div:last-child {
+  border-bottom:0 !important;
+}
+.home-corporate-list > div > div:first-child {
+  font-size:10.5px !important;
+  line-height:1.25 !important;
+  letter-spacing:.065em !important;
+  margin-bottom:2px !important;
+  color:var(--ink-muted) !important;
+}
+.home-corporate-list > div > div:last-child {
+  font-size:13px !important;
+  line-height:1.35 !important;
+  font-weight:650 !important;
+  color:var(--ink) !important;
+  overflow-wrap:anywhere;
+}
+.home-qr-card {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+.home-qr-image {
+  width:190px !important;
+  height:190px !important;
+}
+
+/* En ventanas pequeñas, mantener el orden y evitar que el texto se corte. */
+@media (max-width:1100px) {
+  .home-layout {
+    height:auto !important;
+    max-height:none !important;
+    min-height:0 !important;
+    grid-template-rows:auto auto 180px !important;
+    overflow:visible !important;
+  }
+  .home-hero {
+    min-height:148px !important;
+  }
+  .home-info-row {
+    grid-template-columns:minmax(0,1fr) 210px !important;
+  }
+  .home-corporate-card,
+  .home-qr-card {
+    height:250px !important;
+    min-height:250px !important;
+  }
+}
+@media (max-width:700px) {
+  .home-hero {
+    min-height:160px !important;
+    padding:14px 16px !important;
+  }
+  .home-hero-title {
+    font-size:clamp(22px,5vw,27px) !important;
+  }
+  .home-hero-slogan { font-size:12px !important; }
+  .home-hero-description {
+    font-size:11px !important;
+    line-height:1.4 !important;
+  }
+  .home-hero-emblem {
+    width:58px !important;
+    height:58px !important;
+    flex-basis:58px !important;
+  }
+  .home-info-row {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .home-corporate-card {
+    height:auto !important;
+    min-height:250px !important;
+  }
+  .home-corporate-list > div {
+    padding:7px 0 !important;
+  }
+  .home-corporate-list > div > div:last-child {
+    font-size:12.5px !important;
+  }
+  .home-qr-card {
+    height:205px !important;
+    min-height:205px !important;
+  }
+}
+
+
+/* ============================================================
+   V2.8.6 — Banner de bienvenida + simbología SLA + Sankey
+   ============================================================ */
+
+/* Inicio: el primer bloque gana altura y el contenido ocupa mejor el panel. */
+.home-layout {
+  grid-template-rows:166px 250px minmax(125px,1fr) !important;
+}
+.home-hero {
+  min-height:166px !important;
+  padding:18px 34px !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+}
+.home-hero-copy {
+  height:100% !important;
+  justify-content:center !important;
+  gap:2px !important;
+}
+.home-hero-welcome {
+  font-size:13px !important;
+  margin-bottom:5px !important;
+}
+.home-hero-title {
+  font-size:clamp(30px,2.8vw,37px) !important;
+  line-height:1.18 !important;
+}
+.home-hero-slogan {
+  font-size:15px !important;
+  margin:7px 0 6px !important;
+}
+.home-hero-description {
+  font-size:12.5px !important;
+  line-height:1.45 !important;
+  max-width:1000px !important;
+  -webkit-line-clamp:2 !important;
+}
+.home-hero-emblem {
+  width:116px !important;
+  height:116px !important;
+  flex-basis:116px !important;
+  margin-right:4px !important;
+}
+
+/* Pendientes: edad y tipo a la izquierda; Sankey integrado a la derecha. */
+.story-grid-backlog {
+  min-height:700px !important;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr) !important;
+  grid-template-rows:repeat(2,minmax(330px,1fr)) !important;
+  gap:10px !important;
+}
+.story-grid-backlog > .chart-card {
+  min-width:0 !important;
+  min-height:330px !important;
+  height:auto !important;
+  display:flex !important;
+  flex-direction:column !important;
+}
+.story-grid-backlog > .chart-card:nth-child(1) {
+  grid-column:1 !important;
+  grid-row:1 !important;
+}
+.story-grid-backlog > .chart-card:nth-child(2) {
+  grid-column:1 !important;
+  grid-row:2 !important;
+}
+.story-grid-backlog > .chart-card:nth-child(3) {
+  grid-column:2 !important;
+  grid-row:1 / span 2 !important;
+}
+.story-grid-backlog > .chart-card:nth-child(1) .chart-graph,
+.story-grid-backlog > .chart-card:nth-child(2) .chart-graph {
+  min-height:245px !important;
+  height:245px !important;
+}
+.story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+  flex:1 1 auto !important;
+  min-height:620px !important;
+  height:620px !important;
+}
+.story-grid-backlog > .chart-card:nth-child(3) .chart-subtitle {
+  font-size:9.5px !important;
+  line-height:1.35 !important;
+  -webkit-line-clamp:4 !important;
+}
+.story-grid-backlog > .chart-card:nth-child(3) .chart-title {
+  font-size:12px !important;
+  line-height:1.3 !important;
+}
+
+/* En tablet y móvil, el Sankey pasa debajo de las otras dos gráficas. */
+@media (max-width:1100px) {
+  .home-layout {
+    grid-template-rows:166px auto 180px !important;
+  }
+  .home-hero { min-height:166px !important; }
+  .home-hero-emblem {
+    width:96px !important;
+    height:96px !important;
+    flex-basis:96px !important;
+  }
+  .story-grid-backlog {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:none !important;
+    min-height:0 !important;
+  }
+  .story-grid-backlog > .chart-card {
+    grid-column:1 !important;
+    grid-row:auto !important;
+    min-height:340px !important;
+  }
+  .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+    min-height:600px !important;
+    height:600px !important;
+  }
+}
+@media (max-width:700px) {
+  .home-hero {
+    min-height:175px !important;
+    padding:14px 16px !important;
+  }
+  .home-hero-title {
+    font-size:clamp(22px,5vw,28px) !important;
+  }
+  .home-hero-slogan { font-size:12px !important; }
+  .home-hero-description {
+    font-size:11px !important;
+    line-height:1.4 !important;
+  }
+  .home-hero-emblem {
+    width:60px !important;
+    height:60px !important;
+    flex-basis:60px !important;
+  }
+}
+
+
+/* ============================================================
+   V2.8.7 — refinamiento visual de Inicio, SLA, Sankey y KPI
+   ============================================================ */
+
+/* Inicio: altura suficiente para el contenido de bienvenida y ficha. */
+.home-layout {
+  grid-template-rows:190px 270px minmax(105px,1fr) !important;
+  height:calc(100vh - 175px) !important;
+  min-height:585px !important;
+  max-height:680px !important;
+  gap:10px !important;
+}
+.home-hero {
+  min-height:190px !important;
+  padding:18px 30px !important;
+  overflow:hidden !important;
+}
+.home-hero-copy {
+  height:auto !important;
+  min-height:0 !important;
+  justify-content:center !important;
+  gap:3px !important;
+}
+.home-hero-title {
+  font-size:clamp(29px,2.65vw,36px) !important;
+  line-height:1.18 !important;
+}
+.home-hero-slogan {
+  font-size:15px !important;
+  line-height:1.35 !important;
+  margin:6px 0 !important;
+}
+.home-hero-description {
+  font-size:12.5px !important;
+  line-height:1.48 !important;
+  max-width:1020px !important;
+  display:-webkit-box !important;
+  -webkit-box-orient:vertical !important;
+  -webkit-line-clamp:2 !important;
+  overflow:hidden !important;
+}
+.home-hero-emblem {
+  width:112px !important;
+  height:112px !important;
+  flex-basis:112px !important;
+}
+.home-corporate-card,
+.home-qr-card {
+  height:270px !important;
+  min-height:270px !important;
+  padding:14px 18px !important;
+  overflow:hidden !important;
+}
+.home-corporate-list {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  overflow-y:auto !important;
+  padding-right:3px !important;
+}
+.home-corporate-list > div {
+  padding:7px 0 !important;
+}
+.home-corporate-list > div > div:first-child {
+  font-size:10.5px !important;
+  line-height:1.25 !important;
+}
+.home-corporate-list > div > div:last-child {
+  font-size:13px !important;
+  line-height:1.38 !important;
+}
+.home-qr-image {
+  width:190px !important;
+  height:190px !important;
+}
+.home-transmission-image {
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  object-fit:cover !important;
+  object-position:center 54% !important;
+  image-rendering:auto !important;
+}
+
+/* Cumplimiento: tooltip legible y marcadores discretos. */
+.story-grid-three .chart-graph .hoverlayer .hovertext rect {
+  fill:#F7F9FC !important;
+  stroke:#AEBED3 !important;
+  stroke-width:1px !important;
+}
+.story-grid-three .chart-graph .hoverlayer text {
+  fill:#10274F !important;
+}
+
+/* Pendientes: KPIs con la misma altura compacta de las demás páginas. */
+.page-pending > .kpi-row {
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:10px !important;
+  margin:0 0 8px !important;
+  align-items:stretch !important;
+}
+.page-pending > .kpi-row .kpi-card {
+  min-height:62px !important;
+  height:62px !important;
+  padding:7px 8px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+}
+.page-pending > .kpi-row .kpi-label {
+  font-size:9px !important;
+  line-height:1.2 !important;
+  margin-bottom:3px !important;
+}
+.page-pending > .kpi-row .kpi-value {
+  font-size:clamp(17px,1.45vw,21px) !important;
+  line-height:1.05 !important;
+}
+.page-pending > .kpi-row .kpi-delta {
+  font-size:9px !important;
+  line-height:1.2 !important;
+  margin-top:3px !important;
+  -webkit-line-clamp:1 !important;
+}
+
+/* Sankey: la gráfica queda contenida dentro de su tarjeta, sin invadir KPI
+   ni desbordar el marco. Se reduce el alto de los nodos y del SVG. */
+.page-pending .story-grid-backlog {
+  flex:0 0 610px !important;
+  min-height:610px !important;
+  height:610px !important;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr) !important;
+  grid-template-rows:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+  overflow:visible !important;
+}
+.page-pending .story-grid-backlog > .chart-card {
+  min-width:0 !important;
+  min-height:0 !important;
+  height:100% !important;
+  margin:0 !important;
+  padding:10px 11px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(1) {
+  grid-column:1 !important;
+  grid-row:1 !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(2) {
+  grid-column:1 !important;
+  grid-row:2 !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) {
+  grid-column:2 !important;
+  grid-row:1 / span 2 !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(1) .chart-graph,
+.page-pending .story-grid-backlog > .chart-card:nth-child(2) .chart-graph {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  height:auto !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  height:auto !important;
+  overflow:hidden !important;
+  clip-path:inset(0 round 4px) !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .js-plotly-plot,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .plot-container,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .svg-container {
+  max-width:100% !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-subtitle {
+  flex:0 0 auto !important;
+  font-size:9px !important;
+  line-height:1.3 !important;
+  margin:4px 0 0 !important;
+  -webkit-line-clamp:3 !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-title {
+  flex:0 0 auto !important;
+  font-size:11px !important;
+  line-height:1.25 !important;
+  margin-bottom:4px !important;
+}
+
+/* Adaptación a pantallas pequeñas. */
+@media (max-width:1100px) {
+  .home-layout {
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    grid-template-rows:auto auto 180px !important;
+  }
+  .home-hero { min-height:185px !important; }
+  .home-corporate-card,
+  .home-qr-card { height:270px !important; min-height:270px !important; }
+  .page-pending .story-grid-backlog {
+    flex:0 0 auto !important;
+    height:auto !important;
+    min-height:0 !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:none !important;
+  }
+  .page-pending .story-grid-backlog > .chart-card {
+    grid-column:1 !important;
+    grid-row:auto !important;
+    height:360px !important;
+    min-height:360px !important;
+  }
+  .page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+    min-height:290px !important;
+    height:290px !important;
+  }
+}
+@media (max-width:700px) {
+  .home-hero {
+    min-height:190px !important;
+    padding:14px 16px !important;
+  }
+  .home-hero-title { font-size:clamp(22px,5vw,28px) !important; }
+  .home-hero-emblem {
+    width:62px !important;
+    height:62px !important;
+    flex-basis:62px !important;
+  }
+  .home-info-row { grid-template-columns:minmax(0,1fr) !important; }
+  .home-corporate-card { height:auto !important; min-height:270px !important; }
+  .home-qr-card { height:205px !important; min-height:205px !important; }
+  .page-pending > .kpi-row {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
+
+/* ============================================================
+   V2.8.8 — legibilidad final de Sankey, KPI y fotografía de Inicio
+   ============================================================ */
+
+/* KPI: reserva espacio real para título, cifra y descripción completa. */
+.page-pending > .kpi-row {
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:10px !important;
+  margin:0 0 10px !important;
+}
+.page-pending > .kpi-row .kpi-card {
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  min-height:76px !important;
+  height:76px !important;
+  padding:8px 7px !important;
+  overflow:visible !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  gap:2px !important;
+}
+.page-pending > .kpi-row .kpi-label {
+  font-size:9px !important;
+  line-height:1.22 !important;
+  letter-spacing:.025em !important;
+  margin:0 !important;
+  white-space:normal !important;
+  overflow:visible !important;
+}
+.page-pending > .kpi-row .kpi-value {
+  font-size:clamp(18px,1.55vw,22px) !important;
+  line-height:1.12 !important;
+  margin:0 !important;
+  white-space:nowrap !important;
+}
+.page-pending > .kpi-row .kpi-delta {
+  display:block !important;
+  font-size:9px !important;
+  line-height:1.25 !important;
+  margin:0 !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  -webkit-line-clamp:unset !important;
+  color:#42536D !important;
+}
+
+/* Sankey: se da más ancho al panel derecho y se refuerza el contraste
+   de etiquetas y nodos sin recortar la zona de dibujo. */
+.page-pending .story-grid-backlog {
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr) !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) {
+  padding:12px 14px !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-title {
+  color:#10274F !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+  line-height:1.35 !important;
+  margin-bottom:7px !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+  overflow:hidden !important;
+  clip-path:none !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .js-plotly-plot,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .plot-container,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .svg-container {
+  overflow:hidden !important;
+  max-width:100% !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .sankey text {
+  fill:#10274F !important;
+  font-family:Arial,sans-serif !important;
+  font-size:11px !important;
+  font-weight:700 !important;
+  paint-order:stroke fill !important;
+  stroke:rgba(255,255,255,.78) !important;
+  stroke-width:1.5px !important;
+  stroke-linejoin:round !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .hoverlayer .hovertext rect {
+  fill:#F1F5FB !important;
+  stroke:#294B7A !important;
+  stroke-width:1.2px !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .hoverlayer text {
+  fill:#10274F !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+}
+
+/* Inicio: la fotografía de torres gana altura y ocupa la franja disponible. */
+.home-layout {
+  grid-template-rows:190px 270px minmax(155px,1fr) !important;
+  height:calc(100vh - 155px) !important;
+  min-height:625px !important;
+  max-height:720px !important;
+}
+.home-transmission-image {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:155px !important;
+  object-fit:cover !important;
+  object-position:center 53% !important;
+  border-radius:12px !important;
+}
+
+@media (max-width:1100px) {
+  .page-pending > .kpi-row .kpi-card {
+    min-height:76px !important;
+    height:76px !important;
+  }
+  .page-pending .story-grid-backlog {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+    min-height:290px !important;
+    height:290px !important;
+  }
+  .home-layout {
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    grid-template-rows:auto auto 155px !important;
+  }
+  .home-transmission-image { height:155px !important; }
+}
+@media (max-width:700px) {
+  .page-pending > .kpi-row { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .page-pending > .kpi-row .kpi-card { height:76px !important; }
+  .home-transmission-image { height:145px !important; min-height:145px !important; }
+}
+
+
+/* ============================================================
+   V2.8.9 — ficha corporativa completa y Sankey contenido
+   ============================================================ */
+
+/* Inicio: ficha y QR con la misma altura; todos los datos legales
+   quedan visibles sin una segunda barra de desplazamiento. */
+.home-layout {
+  grid-template-rows:180px 320px minmax(120px,1fr) !important;
+  height:calc(100vh - 125px) !important;
+  min-height:640px !important;
+  max-height:760px !important;
+  gap:10px !important;
+}
+.home-info-row {
+  grid-template-columns:minmax(0,1.85fr) minmax(250px,.75fr) !important;
+  align-items:stretch !important;
+}
+.home-corporate-card,
+.home-qr-card {
+  box-sizing:border-box !important;
+  height:320px !important;
+  min-height:320px !important;
+  overflow:hidden !important;
+}
+.home-corporate-card {
+  padding:15px 18px !important;
+}
+.home-corporate-card .chart-title {
+  font-size:14px !important;
+  line-height:1.3 !important;
+  margin:0 0 8px !important;
+}
+.home-corporate-list {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  overflow:visible !important;
+  padding:0 !important;
+}
+.home-corporate-list > div {
+  padding:8px 0 !important;
+  border-bottom:1px solid var(--energy-border) !important;
+}
+.home-corporate-list > div > div:first-child {
+  font-size:10.5px !important;
+  line-height:1.25 !important;
+  margin-bottom:2px !important;
+}
+.home-corporate-list > div > div:last-child {
+  font-size:13px !important;
+  line-height:1.38 !important;
+}
+.home-qr-card {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:14px !important;
+}
+.home-qr-image {
+  width:205px !important;
+  height:205px !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+}
+
+/* Sankey: reduzimos a altura intrínseca do gráfico e evitamos que
+   Plotly amplíe el SVG más allá del espacio disponible en la tarjeta. */
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+  flex:1 1 0 !important;
+  min-height:0 !important;
+  height:440px !important;
+  max-height:440px !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .js-plotly-plot,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .plot-container,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .svg-container {
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  overflow:hidden !important;
+}
+
+/* En pantallas estrechas, las tarjetas se apilan y mantienen todo el texto. */
+@media (max-width:1100px) {
+  .home-layout {
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    grid-template-rows:auto auto 155px !important;
+  }
+  .home-info-row {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .home-corporate-card {
+    height:auto !important;
+    min-height:320px !important;
+  }
+  .home-qr-card {
+    height:240px !important;
+    min-height:240px !important;
+  }
+  .page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+    height:440px !important;
+    max-height:440px !important;
+    min-height:440px !important;
+  }
+}
+@media (max-width:700px) {
+  .home-corporate-card {
+    min-height:320px !important;
+  }
+  .home-qr-card {
+    height:220px !important;
+    min-height:220px !important;
+  }
+  .home-qr-image {
+    width:175px !important;
+    height:175px !important;
+  }
+}
+
+
+/* ============================================================
+   V2.8.10 — separación en Inicio y ajuste vertical Sankey
+   ============================================================ */
+
+/* Inicio: separación visible entre bienvenida, ficha, QR y fotografía. */
+.home-layout {
+  grid-template-rows:180px 320px minmax(165px,1fr) !important;
+  row-gap:12px !important;
+  column-gap:12px !important;
+  height:calc(100vh - 112px) !important;
+  min-height:700px !important;
+  max-height:840px !important;
+}
+.home-info-row {
+  column-gap:12px !important;
+  row-gap:12px !important;
+  padding:0 !important;
+}
+.home-corporate-card,
+.home-qr-card {
+  margin:0 !important;
+}
+.home-towers-image,
+.home-banner-image,
+.home-layout > img {
+  height:100% !important;
+  min-height:165px !important;
+  max-height:100% !important;
+  width:100% !important;
+  object-fit:cover !important;
+  object-position:center 54% !important;
+}
+
+/* Sankey: menos margen interno y altura coherente con su tarjeta.
+   El gráfico conserva todos los nodos y enlaces del modelo. */
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) {
+  display:flex !important;
+  flex-direction:column !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  height:420px !important;
+  max-height:420px !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph > div,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .js-plotly-plot,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .plot-container,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .svg-container {
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-title {
+  flex:0 0 auto !important;
+  margin-bottom:5px !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-note,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-caption {
+  flex:0 0 auto !important;
+  margin-top:4px !important;
+}
+
+@media (max-width:1100px) {
+  .home-layout {
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    grid-template-rows:auto auto 180px !important;
+    row-gap:12px !important;
+  }
+  .home-info-row {
+    row-gap:12px !important;
+  }
+  .page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+    height:420px !important;
+    max-height:420px !important;
+    min-height:420px !important;
+  }
+}
+
+
+/* ============================================================
+   V2.8.11 — Sankey utiliza la altura real disponible en su tarjeta
+   ============================================================ */
+.page-pending .story-grid-backlog {
+  flex:0 0 610px !important;
+  min-height:610px !important;
+  height:610px !important;
+  grid-template-rows:repeat(2,minmax(0,1fr)) !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) {
+  box-sizing:border-box !important;
+  height:100% !important;
+  min-height:0 !important;
+  padding:12px 14px 10px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-title {
+  flex:0 0 auto !important;
+  margin:0 0 6px !important;
+  line-height:1.35 !important;
+  overflow:visible !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+  position:relative !important;
+  flex:0 0 530px !important;
+  height:530px !important;
+  min-height:530px !important;
+  max-height:530px !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  clip-path:none !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph > div,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .js-plotly-plot,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .plot-container,
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph .svg-container {
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  overflow:hidden !important;
+}
+.page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-subtitle {
+  flex:0 0 auto !important;
+  margin:5px 0 0 !important;
+  max-height:34px !important;
+  overflow:hidden !important;
+  font-size:9px !important;
+  line-height:1.3 !important;
+}
+@media (max-width:1100px) {
+  .page-pending .story-grid-backlog {
+    height:auto !important;
+    min-height:0 !important;
+    flex:0 0 auto !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:none !important;
+  }
+  .page-pending .story-grid-backlog > .chart-card:nth-child(3) {
+    height:600px !important;
+    min-height:600px !important;
+  }
+  .page-pending .story-grid-backlog > .chart-card:nth-child(3) .chart-graph {
+    flex:0 0 530px !important;
+    height:530px !important;
+    min-height:530px !important;
+    max-height:530px !important;
+  }
+}
+
+
+/* ============================================================
+   V3.0 — Storytelling de gestión en seis capítulos
+   ============================================================ */
+
+/* Pregunta y hallazgo de cada capítulo */
+.story-banner {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--energy-blue);
+  border-radius: 0 9px 9px 0;
+  background: var(--surface);
+}
+.sb-row { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
+.sb-tag {
+  flex: 0 0 74px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--accent-text);
+}
+.sb-tag-a { color: var(--energy-red); }
+.sb-q { font-size: 12.5px; font-weight: 700; color: var(--ink-strong); line-height: 1.35; }
+.sb-a { font-size: 12px; color: var(--ink); line-height: 1.45; }
+[data-theme="dark"] .story-banner { border-left-color: var(--energy-cyan); }
+[data-theme="dark"] .sb-tag-a { color: #FF8D8C; }
+
+/* Títulos de las gráficas: son el hallazgo, se leen completos */
+.story-grid .chart-card .chart-title {
+  font-size: 11.5px !important;
+  line-height: 1.3 !important;
+  -webkit-line-clamp: 3 !important;
+}
+.story-grid .chart-card .chart-subtitle {
+  font-size: 10px !important;
+  line-height: 1.38 !important;
+  -webkit-line-clamp: 4 !important;
+}
+
+/* Cuadrícula 2 × 2 de los capítulos 2 y 4 */
+.story-grid-quad {
+  flex: 0 0 auto;
+  min-height: 700px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(340px, auto));
+  gap: 10px;
+}
+.story-grid-quad > .chart-card {
+  min-width: 0;
+  min-height: 340px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.story-grid-quad > .chart-card .chart-graph {
+  flex: 1 1 auto !important;
+  min-height: 250px !important;
+  height: 250px !important;
+}
+
+/* Capítulos con columna derecha alta: un poco más de aire para la gráfica principal */
+.story-grid-three > .chart-card:nth-child(3) .chart-graph {
+  min-height: 470px !important;
+  height: 470px !important;
+}
+.story-grid-three > .chart-card:nth-child(1) .chart-graph,
+.story-grid-three > .chart-card:nth-child(2) .chart-graph {
+  min-height: 215px !important;
+  height: 215px !important;
+}
+
+@media (max-width: 1100px) {
+  .story-grid-quad { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
+  .story-grid-quad > .chart-card { min-height: 360px; }
+  .story-grid-three > .chart-card:nth-child(3) .chart-graph,
+  .story-grid-three > .chart-card:nth-child(1) .chart-graph,
+  .story-grid-three > .chart-card:nth-child(2) .chart-graph {
+    min-height: 260px !important;
+    height: 260px !important;
+  }
+  .sb-row { flex-direction: column; gap: 2px; }
+  .sb-tag { flex-basis: auto; }
+}
+
+
+/* ============================================================
+   V3.1 — Conclusión primero y argumentos encadenados
+   ============================================================ */
+
+/* Navegación anterior / siguiente dentro de la franja de cada argumento */
+.sb-navrow { display: flex; justify-content: space-between; gap: 10px; margin-top: 2px; flex-wrap: wrap; }
+.sb-nav {
+  font-size: 11px; font-weight: 600; color: var(--accent-text); text-decoration: none;
+  padding: 2px 0; border-bottom: 1px dashed transparent;
+}
+.sb-nav:hover { border-bottom-color: var(--accent-text); }
+.sb-nav-next { margin-left: auto; text-align: right; }
+
+/* Conclusión: titular contundente */
+.page-conclusion { gap: 10px; }
+.verdict {
+  flex: 0 0 auto;
+  padding: 18px 24px 14px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--energy-navy) 0%, var(--energy-blue) 100%);
+  color: #fff;
+}
+.verdict-kicker { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: rgba(255,255,255,.72); }
+.verdict-title {
+  margin: 4px 0 6px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.verdict-text { max-width: 1100px; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.93); }
+.verdict-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.verdict-cta {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: #fff; color: var(--energy-navy); font-size: 12px; font-weight: 700; text-decoration: none;
+}
+.verdict-cta:hover { background: #E3ECFA; }
+.verdict-meta { font-size: 10.5px; color: rgba(255,255,255,.75); }
+
+/* Evidencia: una tarjeta por argumento */
+.evidence-grid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.evidence-card {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  padding: 10px 12px; border-radius: 10px; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--border);
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.evidence-card:hover { border-color: var(--accent-text); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(16,39,79,.10); }
+.ev-tag { font-size: 9px; font-weight: 700; letter-spacing: .12em; color: var(--accent-text); }
+.ev-q { font-size: 11.5px; font-weight: 700; color: var(--ink-strong); line-height: 1.3; }
+.ev-num { font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--ink-strong); }
+.ev-num.danger { color: var(--energy-red); }
+.ev-num.warning { color: var(--energy-amber); }
+.ev-num.ok { color: var(--energy-green); }
+.ev-text { font-size: 11px; line-height: 1.4; color: var(--ink-muted); flex: 1 1 auto; }
+.ev-link { font-size: 10.5px; font-weight: 700; color: var(--accent-text); }
+[data-theme="dark"] .ev-num.ok { color: #68A82D; }
+
+/* Gráfica principal + recomendaciones */
+.conclusion-grid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 10px;
+  min-height: 430px;
+}
+.conclusion-grid > .chart-card { margin: 0; display: flex; flex-direction: column; overflow: hidden; }
+.conclusion-grid > .chart-card .chart-graph { min-height: 330px !important; height: 330px !important; flex: 1 1 auto !important; }
+.reco-card { overflow-y: auto !important; }
+.reco-list { margin: 6px 0 0 18px; padding: 0; }
+.reco-list li { margin: 0 0 9px; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+.reco-list li::marker { color: var(--accent-text); font-weight: 700; }
+
+/* Tabla anual del notebook */
+.annual-table td, .annual-table th { text-align: right; min-width: 64px !important; }
+.annual-table td:first-child, .annual-table th:first-child { text-align: left; }
+.annual-note { font-size: 10.5px; line-height: 1.45; color: var(--ink-muted); margin-top: 8px; }
+
+/* Inicio: invitación a la conclusión */
+.home-cta { flex: 0 0 auto; display: flex; justify-content: flex-end; margin: -4px 0 6px; }
+.home-cta-link {
+  padding: 6px 14px; border-radius: 999px; background: var(--energy-blue); color: #fff;
+  font-size: 12px; font-weight: 700; text-decoration: none;
+}
+.home-cta-link:hover { background: var(--energy-navy); }
+
+@media (max-width: 1100px) {
+  .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conclusion-grid { grid-template-columns: minmax(0, 1fr); }
+  .conclusion-grid > .chart-card .chart-graph { min-height: 280px !important; height: 280px !important; }
+}
+@media (max-width: 560px) {
+  .evidence-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* ENERGY 3.1.0 · Argumento 3: mayor legibilidad en la gráfica de asignación
+   de prioridades. Se amplía moderadamente el panel para dar más altura a
+   las barras y al texto sin alterar datos ni series de Plotly. */
+.story-prioritization {
+  min-height: 610px !important;
+}
+.story-prioritization > .chart-card:nth-child(2) {
+  min-height: 300px !important;
+}
+.story-prioritization > .chart-card:nth-child(2) .chart-graph {
+  min-height: 235px !important;
+  height: 235px !important;
+}
+@media (max-width: 1100px) {
+  .story-prioritization { min-height: 0 !important; }
+  .story-prioritization > .chart-card:nth-child(2) { min-height: 330px !important; }
+  .story-prioritization > .chart-card:nth-child(2) .chart-graph {
+    min-height: 250px !important;
+    height: 250px !important;
+  }
+}
+
+
+/* ============================================================
+   Tooltips claros ENERGY — 12 gráficas solicitadas
+   Fondo blanco, borde gris suave y texto oscuro. Se limita a las
+   tarjetas identificadas en LIGHT_TOOLTIP_CHARTS de app.py.
+   ============================================================ */
+.chart-cap-sector .chart-graph .hoverlayer .hovertext rect,
+.chart-cap-year .chart-graph .hoverlayer .hovertext rect,
+.chart-cond-year .chart-graph .hoverlayer .hovertext rect,
+.chart-cond-zone .chart-graph .hoverlayer .hovertext rect,
+.chart-prio-assign .chart-graph .hoverlayer .hovertext rect,
+.chart-prio-heat .chart-graph .hoverlayer .hovertext rect,
+.chart-prio-use .chart-graph .hoverlayer .hovertext rect,
+.chart-rank-sector .chart-graph .hoverlayer .hovertext rect,
+.chart-resolved .chart-graph .hoverlayer .hovertext rect,
+.chart-y-comp .chart-graph .hoverlayer .hovertext rect,
+.chart-y-seg .chart-graph .hoverlayer .hovertext rect,
+.chart-zone-heat .chart-graph .hoverlayer .hovertext rect {
+  fill:#FFFFFF !important;
+  stroke:#DCE4F0 !important;
+  stroke-width:1px !important;
+}
+.chart-cap-sector .chart-graph .hoverlayer .hovertext text,
+.chart-cap-year .chart-graph .hoverlayer .hovertext text,
+.chart-cond-year .chart-graph .hoverlayer .hovertext text,
+.chart-cond-zone .chart-graph .hoverlayer .hovertext text,
+.chart-prio-assign .chart-graph .hoverlayer .hovertext text,
+.chart-prio-heat .chart-graph .hoverlayer .hovertext text,
+.chart-prio-use .chart-graph .hoverlayer .hovertext text,
+.chart-rank-sector .chart-graph .hoverlayer .hovertext text,
+.chart-resolved .chart-graph .hoverlayer .hovertext text,
+.chart-y-comp .chart-graph .hoverlayer .hovertext text,
+.chart-y-seg .chart-graph .hoverlayer .hovertext text,
+.chart-zone-heat .chart-graph .hoverlayer .hovertext text {
+  fill:#1A2540 !important;
+  font-family:'DM Sans',Arial,sans-serif !important;
+  font-size:12px !important;
+  font-weight:500 !important;
+}
+
+
+/* ============================================================
+   V3.2 — SIN SCROLL Y ACCESIBLE (WCAG 2.1 AA)
+   - En escritorio (≥ 1101 px de ancho y ≥ 600 px de alto) cada página cabe
+     en la ventana: cabecera, franja, KPI y gráficas se reparten el alto.
+   - Letra mínima de 11 px; textos de lectura de 12 px o más.
+   - Colores semánticos con contraste ≥ 4,5:1 (mismos valores que theme.py).
+   - Foco de teclado siempre visible y enlace para saltar al contenido.
+   - Con zoom alto o ventanas pequeñas el contenido se reacomoda y se
+     desplaza en vertical (criterio 1.4.10 «Reflow»): nunca se corta.
+   ============================================================ */
+
+/* ---------- Tokens de color accesibles ---------- */
+:root {
+  --energy-red: #C62828;
+  --energy-amber: #9C5D0A;
+  --energy-green: #3B6D11;
+  --energy-muted: #4A5970;
+  --ink-muted: #4A5970;
+  --focus-ring: #1F4D9C;
+}
+[data-theme="dark"] {
+  --energy-red: #FF8A80;
+  --energy-amber: #F0B45A;
+  --energy-green: #8BC34A;
+  --energy-muted: #B4C2DA;
+  --ink-muted: #B4C2DA;
+  --focus-ring: #9CC3FF;
+}
+
+/* ---------- Utilidades de accesibilidad ---------- */
+.sr-only {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 5000;
+  padding: 8px 14px; border-radius: 8px; background: #FFFFFF; color: #10274F;
+  font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.3);
+}
+.skip-link:focus { top: 10px; outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+#main-content:focus { outline: none; }
+
+/* Foco visible en todo elemento interactivo (teclado) */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
+input:focus-visible, select:focus-visible, .nav-link:focus-visible, .evidence-card:focus-visible,
+.sb-nav:focus-visible, .chart-subtitle:focus-visible, .info-dot:focus-visible {
+  outline: 3px solid var(--focus-ring) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+.sidebar a:focus-visible, .sidebar button:focus-visible { outline-color: #9CC3FF !important; }
+.verdict a:focus-visible { outline-color: #FFFFFF !important; }
+
+/* Contraste de textos de la barra lateral (≥ 4,5:1 sobre el azul profundo) */
+.sidebar .section-label, .sidebar .authors-title, .sidebar-brand-tag { color: rgba(255,255,255,.78) !important; }
+.sidebar .nav-link { color: rgba(255,255,255,.92) !important; }
+.sidebar .nav-link.active { color: #FFFFFF !important; background: rgba(48,120,242,.32) !important;
+  border-left: 3px solid #9CC3FF !important; font-weight: 700; }
+.sidebar .author-name { color: rgba(255,255,255,.9) !important; }
+.sidebar-filters .tb-label { color: rgba(255,255,255,.85) !important; }
+
+/* Encabezados semánticos sin estilos del navegador */
+h1.page-title, h2.chart-title, h2.verdict-title, h2.authors-title { margin: 0; font-family: inherit; }
+h2.authors-title { font-weight: 700; }
+
+@media (min-width: 1101px) and (min-height: 600px) {
+  html, body { height: 100%; overflow: hidden !important; }
+  .app-shell { height: 100vh !important; min-height: 0 !important; overflow: hidden !important; }
+  .app-shell .app-body { height: 100% !important; min-height: 0 !important; overflow: hidden !important; }
+
+  /* ---------- Contenido ---------- */
+  .app-shell .main-content {
+    height: 100% !important; min-height: 0 !important; overflow: hidden !important;
+    display: flex !important; flex-direction: column !important;
+    padding: 8px 14px 10px !important; gap: 6px;
+  }
+  .app-shell .main-heading-shell { flex: 0 0 auto; gap: 8px; }
+  .app-shell .sidebar-toggle-btn { width: 32px; height: 32px; flex-basis: 32px; font-size: 16px; }
+  #page-header-content .page-header { gap: 0 !important; }
+  #page-header-content .page-heading-row { gap: 8px !important; min-height: 30px; }
+  #page-header-content .page-title { font-size: 18px !important; line-height: 1.2; }
+  #page-header-content .page-subtitle {
+    font-size: 12px !important; margin-top: 1px !important;
+    white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis;
+  }
+  #page-header-content .filter-chips { max-height: 28px !important; }
+  #page-header-content .chip { font-size: 11px !important; }
+  #page-header-content .chips-label { font-size: 11px !important; }
+
+  #page-content {
+    flex: 1 1 auto !important; height: auto !important; min-height: 0 !important;
+    overflow: hidden !important; display: flex !important; flex-direction: column !important;
+  }
+  #page-content > .page {
+    flex: 1 1 auto !important; height: 100% !important; min-height: 0 !important; max-height: 100% !important;
+    display: flex !important; flex-direction: column !important; gap: 6px !important; overflow: hidden !important;
+  }
+
+  /* ---------- Franja del argumento: una sola fila ---------- */
+  #page-content .story-banner-compact {
+    flex: 0 0 auto; flex-direction: row !important; align-items: center !important;
+    gap: 12px !important; padding: 5px 12px !important;
+  }
+  #page-content .sb-tags { flex: 0 0 auto; display: flex; flex-direction: column; gap: 1px; }
+  #page-content .sb-tags .sb-tag { flex: none; font-size: 11px; white-space: nowrap; letter-spacing: .06em; }
+  #page-content .story-banner-compact .sb-a {
+    flex: 1 1 auto; min-width: 0; margin: 0; font-size: 13px !important; line-height: 1.4 !important;
+    color: var(--ink) !important;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #page-content .story-banner-compact .sb-navrow {
+    flex: 0 0 auto; max-width: 250px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; margin: 0;
+  }
+  #page-content .story-banner-compact .sb-nav {
+    font-size: 12px; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* ---------- KPI compactos y legibles ---------- */
+  #page-content .kpi-row { flex: 0 0 auto !important; gap: 8px !important; margin: 0 !important; }
+  #page-content .kpi-card {
+    min-height: 0 !important; height: auto !important; padding: 5px 8px !important;
+    border-top-width: 3px !important; overflow: hidden !important;
+  }
+  #page-content .kpi-label { font-size: 11px !important; margin: 0 0 1px !important; line-height: 1.25 !important;
+    letter-spacing: .03em !important; }
+  #page-content .kpi-value { font-size: clamp(17px, 1.35vw, 21px) !important; line-height: 1.15 !important; }
+  #page-content .kpi-value.kpi-value-text { font-size: clamp(13px, 1vw, 15px) !important; }
+  #page-content .kpi-delta {
+    font-size: 11px !important; line-height: 1.3 !important; margin-top: 1px !important;
+    display: -webkit-box !important; -webkit-line-clamp: 1 !important; -webkit-box-orient: vertical; overflow: hidden;
+    color: var(--ink-muted) !important;
+  }
+
+  /* ---------- Rejillas de gráficas: ocupan todo el alto restante ---------- */
+  #page-content .story-grid {
+    flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; max-height: none !important;
+    gap: 8px !important; margin: 0 !important;
+  }
+  #page-content .story-grid-three { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  #page-content .story-grid-quad { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  #page-content .story-grid > .chart-card,
+  #page-content .conclusion-grid > .chart-card {
+    position: relative; min-height: 0 !important; height: auto !important; margin: 0 !important;
+    padding: 7px 10px !important; display: flex !important; flex-direction: column !important; overflow: hidden !important;
+  }
+  #page-content .story-prioritization > .chart-card:nth-child(2) { min-height: 0 !important; }
+  #page-content .chart-card .chart-title {
+    flex: 0 0 auto; font-size: 12.5px !important; line-height: 1.3 !important; margin: 0 0 2px !important;
+    display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #page-content .chart-card .chart-subtitle {
+    flex: 0 0 auto; font-size: 12px !important; line-height: 1.35 !important; margin: 3px 0 0 !important;
+    color: var(--ink-muted) !important; cursor: help;
+    display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  /* Al pasar el cursor o enfocar con Tab, la lectura se muestra completa sobre la gráfica. */
+  #page-content .chart-card .chart-subtitle:hover,
+  #page-content .chart-card .chart-subtitle:focus {
+    position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 30;
+    -webkit-line-clamp: unset !important; display: block !important; overflow: visible;
+    max-height: 70%; overflow-y: auto; padding: 8px 10px; border-radius: 8px;
+    background: var(--surface); color: var(--ink) !important;
+    border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(16,39,79,.22);
+  }
+  #page-content .chart-graph {
+    flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important;
+    position: relative !important;
+  }
+  #page-content .chart-graph > div,
+  #page-content .chart-graph .js-plotly-plot {
+    position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+    min-height: 0 !important; max-height: none !important;
+  }
+
+  /* ---------- Tablas de detalle: panel flotante ---------- */
+  #page-content .story-extra { flex: 0 0 auto; margin: 0 !important; padding: 0 !important; border-radius: 7px; }
+  #page-content .story-extra > summary { padding: 4px 12px !important; font-size: 12px !important; }
+  #page-content .story-extra[open] > summary {
+    position: fixed; z-index: 2101; top: 5vh; right: 5vw; padding: 6px 14px !important;
+    background: var(--energy-red); color: #fff; border-radius: 999px; list-style: none;
+  }
+  #page-content .story-extra[open] > summary::before { content: "✕ Cerrar · "; }
+  #page-content .story-extra[open] > .chart-card {
+    position: fixed; z-index: 2100; top: 5vh; left: 5vw; right: 5vw; bottom: 5vh; margin: 0 !important;
+    overflow: auto !important; box-shadow: 0 20px 60px rgba(0,0,0,.35); padding: 44px 18px 18px !important;
+  }
+  #page-content .story-extra[open] .story-table-wrap { max-height: none !important; }
+  #page-content .story-data-table { font-size: 12px !important; }
+
+  /* ---------- Conclusión ---------- */
+  #page-content .page-conclusion { gap: 7px !important; }
+  #page-content .verdict { flex: 0 0 auto; padding: 10px 18px 9px !important; }
+  #page-content .verdict-kicker { font-size: 11px; color: rgba(255,255,255,.85) !important; }
+  #page-content .verdict-title { font-size: clamp(21px, 2vw, 28px) !important; margin: 2px 0 3px !important; }
+  #page-content .verdict-text {
+    font-size: 13px !important; line-height: 1.45 !important;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #page-content .verdict-foot { margin-top: 5px !important; }
+  #page-content .verdict-cta { padding: 4px 12px; font-size: 12px; }
+  #page-content .verdict-meta { font-size: 11px; color: rgba(255,255,255,.88) !important; }
+  #page-content .evidence-grid { flex: 0 0 auto; gap: 7px !important; }
+  #page-content .evidence-card { padding: 6px 10px !important; gap: 1px !important; }
+  #page-content .ev-tag { font-size: 11px; }
+  #page-content .ev-q { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #page-content .ev-num { font-size: 20px; }
+  #page-content .ev-text {
+    font-size: 12px; line-height: 1.3; color: var(--ink-muted) !important;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #page-content .ev-link { display: none; }
+  #page-content .conclusion-grid {
+    flex: 1 1 auto !important; min-height: 0 !important; gap: 8px !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+  #page-content .reco-card { padding: 8px 12px !important; overflow-y: auto !important; display: flex; flex-direction: column; }
+  #page-content .reco-list { margin: 4px 0 0 18px !important; }
+  #page-content .reco-list li { font-size: 12px !important; line-height: 1.4 !important; margin: 0 0 5px !important; }
+
+  /* ---------- Territorio: el mapa ocupa el resto ---------- */
+  #page-content .territory-map-card {
+    flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; margin: 0 !important;
+    padding: 7px 10px !important; display: flex !important; flex-direction: column !important;
+    overflow: hidden !important; position: relative;
+  }
+  #page-content .territory-map-card .map-frame { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; }
+  #page-content .territory-map-card .map-guide { flex: 0 0 auto; margin: 2px 0 5px !important; }
+  #page-content .territory-map-card .map-guide > summary { padding: 4px 10px !important; font-size: 12px !important; }
+  #page-content .territory-map-card .map-guide[open] {
+    position: absolute; z-index: 1500; left: 14px; right: 14px; max-height: 70vh !important; overflow: auto;
+    box-shadow: 0 16px 40px rgba(0,0,0,.25);
+  }
+  #page-content .territory-map-card .chart-subtitle,
+  #page-content .territory-map-card .map-note {
+    flex: 0 0 auto; margin: 3px 0 0 !important; font-size: 11.5px !important;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block !important;
+  }
+
+  /* ---------- Inicio ---------- */
+  #page-content .home-cta { margin: 0 !important; }
+  #page-content .home-cta-link { padding: 5px 14px; font-size: 12px; }
+  #page-content .home-layout {
+    flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+    grid-template-rows: auto auto minmax(0, 1fr) !important; row-gap: 8px !important; overflow: hidden !important;
+  }
+  #page-content .home-hero { min-height: 0 !important; padding: 12px 26px !important; }
+  #page-content .home-hero-welcome { font-size: 11px !important; margin-bottom: 2px !important; }
+  #page-content .home-hero-title { font-size: clamp(22px, 2.1vw, 30px) !important; }
+  #page-content .home-hero-slogan { font-size: 14px !important; margin: 3px 0 !important; }
+  #page-content .home-hero-description { font-size: 12.5px !important; line-height: 1.4 !important; }
+  #page-content .home-hero-emblem { width: 84px !important; height: 84px !important; flex-basis: 84px !important; }
+  #page-content .home-corporate-card,
+  #page-content .home-qr-card { height: auto !important; min-height: 0 !important; padding: 8px 14px !important; }
+  #page-content .home-corporate-card .chart-title { font-size: 13px !important; margin: 0 0 3px !important; }
+  #page-content .home-corporate-list > div { padding: 4px 0 !important; }
+  #page-content .home-corporate-list > div > div:first-child { font-size: 11px !important; }
+  #page-content .home-corporate-list > div > div:last-child { font-size: 12.5px !important; line-height: 1.25 !important; }
+  #page-content .home-qr-image { width: 150px !important; height: 150px !important; }
+  #page-content .home-transmission-image { height: 100% !important; min-height: 0 !important; }
+
+  /* ---------- Barra lateral: todo visible sin desplazamiento ---------- */
+  .app-shell .sidebar {
+    width: 236px !important; flex: 0 0 236px !important;
+    height: 100% !important; overflow: visible !important; display: flex !important; flex-direction: column !important;
+    padding: 0 0 6px !important;
+  }
+  .app-shell .sidebar.collapsed { width: 0 !important; flex-basis: 0 !important; overflow: hidden !important; }
+  .app-shell .sidebar-brand { padding: 7px 10px 6px !important; }
+  .app-shell .sidebar-brand-logo { width: 32px !important; height: 32px !important; margin-bottom: 2px !important; }
+  .app-shell .sidebar-brand-title { font-size: 12px !important; }
+  .app-shell .sidebar-brand-tag { font-size: 11px !important; margin-top: 1px !important; letter-spacing: .08em !important; }
+  .app-shell .sidebar .section-label { padding: 6px 14px 2px !important; font-size: 11px !important; letter-spacing: .08em !important; }
+  .app-shell .sidebar-nav { display: flex; flex-direction: column; }
+  .app-shell .sidebar .nav-link { padding: 4px 14px !important; font-size: 12.5px !important; line-height: 1.35; }
+  .app-shell .sidebar-actions { flex-direction: row !important; gap: 6px !important; padding: 0 10px 4px !important; }
+  .app-shell .sidebar-action-btn {
+    min-height: 32px !important; padding: 4px 6px !important; font-size: 11px !important; white-space: normal !important;
+    line-height: 1.2; gap: 4px !important;
+  }
+  .app-shell .sidebar-filters { padding: 0 10px 4px !important; }
+  /* Filtros en dos columnas para que la barra quepa completa */
+  .app-shell .sidebar-filters .page-filter-controls {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    flex-direction: row !important; gap: 5px 6px !important;
+  }
+  .app-shell .sidebar-filters .tb-label { font-size: 11px !important; margin: 0 0 1px 2px !important; letter-spacing: .03em !important; }
+  .app-shell .sidebar-filters .Select-control { min-height: 32px !important; }
+  .app-shell .sidebar-filters .Select-placeholder,
+  .app-shell .sidebar-filters .Select-value-label,
+  .app-shell .sidebar-filters .Select-input > input,
+  .app-shell .sidebar-filters .Select-option { font-size: 12px !important; }
+  .app-shell .sidebar-filters .Select-placeholder { line-height: 30px !important; }
+  .app-shell .sidebar .authors-panel {
+    margin: auto 10px 0 !important; padding: 6px 2px 0 !important;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px;
+  }
+  .app-shell .sidebar .authors-title { grid-column: 1 / -1; margin-bottom: 2px !important; font-size: 11px !important; }
+  .app-shell .sidebar .author-row { padding: 1px 0 !important; margin: 0 !important; gap: 5px !important; }
+  .app-shell .sidebar .author-avatar { width: 20px !important; height: 20px !important; flex-basis: 20px !important;
+    min-width: 20px !important; font-size: 9px !important; }
+  .app-shell .sidebar .author-name { font-size: 11px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Ventanas bajas (600–760 px): se pliegan textos secundarios; siguen disponibles al enfocarlos. */
+@media (min-width: 1101px) and (min-height: 600px) and (max-height: 760px) {
+  #page-header-content .page-subtitle { display: none; }
+  #page-content .chart-card .chart-subtitle { -webkit-line-clamp: 1 !important; }
+  #page-content .story-banner-compact .sb-a { font-size: 12.5px !important; }
+  #page-content .kpi-value { font-size: clamp(16px, 1.25vw, 19px) !important; }
+  #page-content .ev-q { display: none; }
+  #page-content .home-hero-description { -webkit-line-clamp: 1 !important; }
+  .app-shell .sidebar-brand-logo { display: none !important; }
+  .app-shell .sidebar .nav-link { padding: 3px 14px !important; }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+
+/* Alto contraste del sistema (Windows): bordes visibles en tarjetas y botones */
+@media (forced-colors: active) {
+  .chart-card, .kpi-card, .evidence-card, .story-banner, .sidebar-action-btn { border: 1px solid CanvasText !important; }
+  .nav-link.active { outline: 2px solid Highlight; }
+}
+
+/* Iniciales de autores: fondo sólido con contraste ≥ 4,5:1 y letra de 11 px */
+@media (min-width: 1101px) and (min-height: 600px) {
+  .app-shell .sidebar .author-avatar {
+    background: #1F4D9C !important; width: 22px !important; height: 22px !important;
+    flex-basis: 22px !important; min-width: 22px !important; font-size: 11px !important; letter-spacing: 0;
+  }
+}
+.author-avatar { background: #1F4D9C !important; }
+
+/* Autores en una columna: los nombres completos caben sin recortarse */
+@media (min-width: 1101px) and (min-height: 600px) {
+  .app-shell .sidebar .authors-panel { grid-template-columns: 1fr !important; gap: 1px !important; }
+}
+
+/* Ventanas muy bajas (600–680 px): más área para las gráficas.
+   El detalle de cada KPI queda en su descripción emergente y para lectores de pantalla. */
+@media (min-width: 1101px) and (min-height: 600px) and (max-height: 680px) {
+  #page-content .kpi-delta { display: none !important; }
+  .app-shell .sidebar .authors-panel { grid-template-columns: 1fr 1fr !important; gap: 2px 6px !important; }
+  .app-shell .sidebar .author-name { white-space: normal !important; line-height: 1.15; overflow: visible; }
+  .app-shell .sidebar .section-label { padding: 4px 14px 1px !important; }
+}

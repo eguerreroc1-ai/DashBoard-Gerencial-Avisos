@@ -1,0 +1,50 @@
+ENERGY 3.2.0 — Verificación técnica (sin scroll y accesibilidad)
+Fecha: 28-11-2026
+
+VERIFICACIONES SUPERADAS
+- Compilación de app.py, home.py y theme.py.
+- Regresión funcional con Dash y Plotly simulados: 13 rutas × 14 escenarios de filtros (incluido modo oscuro y filtros
+  sin datos) = 182 páginas construidas sin errores; clics de todas las gráficas interactivas; menú con página actual.
+- Sin scroll (Chrome, estructura real de las páginas con bloques en lugar de gráficas): 10 páginas × 6 tamaños
+  (1280×600, 1366×657, 1440×780, 1536×730, 1920×955, 2560×1300) sin desbordamiento del documento, del contenido
+  ni de la barra lateral. Las tablas de detalle se abren como panel flotante sin generar scroll.
+- Reflujo: sin scroll horizontal en 1280×500, 1024×768, 683×400 y 320×640; el contenido se desplaza en vertical.
+- Accesibilidad (10 páginas, modo claro y oscuro): 0 textos con contraste < 4,5:1 (3:1 en texto grande),
+  0 textos < 11 px, 0 controles sin nombre accesible, 1 H1 por página, lang="es", 0 identificadores duplicados,
+  0 imágenes sin texto alternativo, todas las gráficas con aria-label.
+- Teclado: el primer Tab enfoca «Saltar al contenido principal»; los textos de lectura enfocados se muestran completos
+  con contorno visible.
+
+LIMITACIÓN
+En el entorno de verificación no se pueden instalar Dash, Plotly ni Folium; la verificación visual se hizo con la
+estructura real de las páginas y la hoja de estilos real, con bloques en el lugar de las gráficas. Antes de desplegar,
+ejecutar `python app.py` y revisar las gráficas a simple vista.
+
+ALCANCE
+Los ajustes no cambian la base de datos, los denominadores, los filtros, las reglas de negocio ni los cálculos.
+
+--- Verificación anterior ---
+ENERGY Executive 3.1.0 — Verificación técnica de la entrega
+Fecha: 27-11-2026
+
+VERIFICACIONES SUPERADAS
+- Integridad del ZIP de origen: sin errores CRC.
+- Compilación sintáctica: app.py, home.py y theme.py.
+- Importación de la aplicación y construcción de las 10 rutas mediante prueba aislada con componentes Dash simulados.
+- Argumento 3: leyenda horizontal de una sola fila; posición elevada; fuente 9 pt.
+- Argumento 5: generación de la gráfica de dispersión con marcadores circulares y posiciones de etiquetas distribuidas.
+- Argumento 6: las dos gráficas de barras apiladas generan etiquetas numéricas con ángulo +90°, fuente 9 pt y color #FFFFFF.
+- Modo oscuro: las etiquetas numéricas del Argumento 6 permanecen blancas.
+- Datos CSV: 3.118 registros; 2.815 normales, 280 extremos y 23 escasos; sin filas duplicadas completas ni columnas duplicadas o totalmente vacías.
+- GeoJSON: FeatureCollection válido con 33 elementos.
+- Notebook: JSON válido, 37 celdas.
+- Libros Excel: ambos abren correctamente.
+- Imágenes de assets: archivos PNG/JPG verificables.
+- CSS: análisis sintáctico sin errores.
+- Recursos referenciados por Inicio y la aplicación presentes en assets/.
+
+LIMITACIÓN DE ESTA VERIFICACIÓN
+En el entorno de auditoría no está instalado Dash ni Gunicorn; por ello no se pudo iniciar el servidor HTTP real ni ejecutar una prueba de navegador. La construcción de páginas se probó con componentes Dash simulados y Plotly real. Antes de desplegar, instalar requirements.txt y ejecutar `python app.py` o `gunicorn app:server` en el entorno de destino.
+
+ALCANCE
+Los ajustes visuales no cambian la base de datos, los denominadores, los filtros, las reglas de negocio ni los cálculos analíticos.

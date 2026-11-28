@@ -1,0 +1,43 @@
+3.2.0 — sin scroll y accesible (WCAG 2.1 AA)
+
+Diseño a la altura de la ventana:
+- En escritorio (≥ 1101 px de ancho y ≥ 600 px de alto) cada página cabe completa, sin scroll, incluida la barra lateral.
+- Las gráficas se reparten el alto disponible; la franja de cada argumento ocupa una sola fila.
+- Ventanas de 600–760 px de alto: se pliegan textos secundarios (siguen disponibles al enfocarlos o pasar el cursor).
+- Con zoom alto o ventanas pequeñas el contenido se reacomoda en una columna y se desplaza en vertical, sin scroll horizontal (criterio 1.4.10).
+
+Accesibilidad:
+- Idioma del documento: español (lang="es").
+- Enlace «Saltar al contenido principal» como primer elemento del teclado.
+- Estructura de encabezados: un H1 por página y H2 por gráfica; barra lateral como <nav> y página actual anunciada.
+- Cada gráfica es una figura etiquetada (role="figure", aria-label) y enlazada con su texto de lectura.
+- Textos recortados (lectura de gráficas, franja) se muestran completos al enfocarlos con Tab o pasar el cursor.
+- KPI con su lectura completa para lectores de pantalla.
+- Foco de teclado visible (contorno de 3 px) en enlaces, botones, filtros y textos enfocables.
+- Letra mínima de 11 px en la interfaz; ejes de las gráficas a 11 px y títulos de ejes a 12 px.
+- Contraste ≥ 4,5:1 en todos los textos, en modo claro y oscuro. Colores semánticos ajustados en theme.py y style.css:
+  rojo #E24B4A → #C62828, ámbar #BA7517 → #9C5D0A, neutro #A9B6C3 → #7D8EA1. En modo oscuro: rojo #FF8A80 y ámbar #F0B45A.
+- Los mapas de calor conservan sus tonos en modo oscuro para mantener el contraste de las cifras blancas.
+- Tablas con encabezados de columna (scope) y título para lectores de pantalla.
+- Soporte del modo de alto contraste del sistema (forced-colors).
+
+Corrección:
+- El bloque «Tooltips claros» de style.css tenía «\n» literales dentro de los selectores; solo se aplicaba a la primera
+  de las 12 gráficas. Ya se aplica a las 12.
+
+No se modifican los datos, los conteos, las series, los cálculos, los filtros, las clasificaciones ni las reglas de negocio.
+
+--- Versión anterior ---
+3.1.0 — revisión integral y correcciones visuales acumuladas
+
+Argumento 3: se conserva la versión aceptada de la gráfica de mala asignación: leyenda horizontal en una sola fila, elevada y a 9 pt; condiciones en una sola línea y nombre completo disponible en tooltip. La leyenda se aplica después del estilo general para que no sea sobrescrita.
+Argumento 5: marcadores circulares ampliados y etiquetas distribuidas para reducir solapamientos; se conserva el orden de gráficas acordado (ranking abajo a la izquierda y relación carga/cumplimiento a la derecha).
+Argumento 6: en las dos gráficas de barras apiladas, las cifras se giran 90° hacia la derecha, en blanco y con fuente reducida a 9 pt. El formato se reaplica después de base_layout para evitar que el estilo general las convierta a azul oscuro y 14 pt.
+
+No se modifican los datos, los conteos, las series, los cálculos, los filtros, las clasificaciones ni las reglas de negocio.
+
+
+Ajuste de página de inicio — código QR de acceso:
+- El QR de assets/dashboard_qr.png codifica exactamente: https://dashboard-gerencial-avisos-2.onrender.com/
+- Se conserva su ubicación actual en la tarjeta derecha de la ficha corporativa.
+- Se actualiza dashboard_url en home.py para mantener consistente la URL publicada.
