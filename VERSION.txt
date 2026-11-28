@@ -1,0 +1,13 @@
+3.1.0 — revisión integral y correcciones visuales acumuladas
+
+Argumento 3: se conserva la versión aceptada de la gráfica de mala asignación: leyenda horizontal en una sola fila, elevada y a 9 pt; condiciones en una sola línea y nombre completo disponible en tooltip. La leyenda se aplica después del estilo general para que no sea sobrescrita.
+Argumento 5: marcadores circulares ampliados y etiquetas distribuidas para reducir solapamientos; se conserva el orden de gráficas acordado (ranking abajo a la izquierda y relación carga/cumplimiento a la derecha).
+Argumento 6: en las dos gráficas de barras apiladas, las cifras se giran 90° hacia la derecha, en blanco y con fuente reducida a 9 pt. El formato se reaplica después de base_layout para evitar que el estilo general las convierta a azul oscuro y 14 pt.
+
+No se modifican los datos, los conteos, las series, los cálculos, los filtros, las clasificaciones ni las reglas de negocio.
+
+
+Ajuste de página de inicio — código QR de acceso:
+- El QR de assets/dashboard_qr.png codifica exactamente: https://dashboard-gerencial-avisos-2.onrender.com/
+- Se conserva su ubicación actual en la tarjeta derecha de la ficha corporativa.
+- Se actualiza dashboard_url en home.py para mantener consistente la URL publicada.
